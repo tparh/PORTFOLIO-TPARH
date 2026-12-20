@@ -36,25 +36,28 @@ const GENERAL_QUOTES = [
 ];
 
 const MASTER_QUOTES = [
-  '12/12 found! You officially out-curiositied 99% of visitors.',
+  '9/9 found! You officially out-curiositied 99% of visitors.',
   'All secrets unlocked — feel free to just hang out with me!',
   'No more hints left. Want a fresh dev quote instead?',
   'Completionist badge earned! Parth owes you virtual chai.',
-  'Seriously, 12/12? Even QA would be impressed.',
+  'Seriously, 9/9? Even QA would be impressed.',
+];
+
+const NUDGE_QUOTES = [
+  'Psst... hey! Over here 👋',
+  'Hey! I have hints if you tap me!',
+  'Psst — try clicking me!',
 ];
 
 const EGG_HINTS: Record<Exclude<EggId, 'peek-bot'>, string> = {
-  'ping-dot': 'Hint: Click the availability badge above Parth’s name!',
-  'title-click': 'Hint: Tap the big "Parth Thakre" heading 3× quickly!',
   'text-highlight': 'Hint: Highlight a sentence on the page with your mouse!',
   'logo-hold': 'Hint: Hover & hold your cursor on the PT logo for 1s!',
-  'footer-glyph': 'Hint: Check the bottom copyright line for a sneaky π symbol!',
+  'footer-glyph': 'Hint: Check the bottom copyright line for a π symbol!',
   'mini-terminal': 'Hint: Press Ctrl+K (or Cmd+K) for a secret shell!',
+  'snake-game': 'Hint: Inside the Ctrl+K terminal, try running "snake"!',
   'matrix-mode': 'Hint: Inside the Ctrl+K terminal, try typing "matrix"!',
   'party-code': 'Hint: Enter the Konami code or type "party"!',
-  'tab-wanderer': 'Hint: Switch to another browser tab and come right back!',
   'lost-packet': 'Hint: Try visiting #/lost in the browser address bar!',
-  'console-egg': 'Hint: Open F12 Console and run window.findSecret()!',
 };
 
 function shuffle<T>(items: T[]): T[] {
@@ -66,6 +69,10 @@ function shuffle<T>(items: T[]): T[] {
   return copy;
 }
 
+// Increased by +4 seconds over the previous timings (3.8s -> 7.8s, 3.2s -> 7.2s)
+const CLICK_DISPLAY_MS = 7800;
+const CUSTOM_DISPLAY_MS = 7200;
+
 export function PeekingBot({ onClickBot, theme, waveTrigger, customQuote, foundIds }: PeekingBotProps) {
   const [peeking, setPeeking] = useState(false);
   const [blinking, setBlinking] = useState(false);
@@ -75,6 +82,7 @@ export function PeekingBot({ onClickBot, theme, waveTrigger, customQuote, foundI
   const hideTimerRef = useRef<number | null>(null);
   const idleTimerRef = useRef<number | null>(null);
   const turnRef = useRef(0);
+  const nudgeIdxRef = useRef(0);
   const quoteDeckRef = useRef<string[]>([]);
   const lastQuoteRef = useRef<string>('');
   const masterShownRef = useRef(false);
@@ -102,10 +110,32 @@ export function PeekingBot({ onClickBot, theme, waveTrigger, customQuote, foundI
     return () => window.clearInterval(id);
   }, []);
 
+  // Gentle "psst" / "hey" nudge if the visitor hasn't discovered the bot yet
+  useEffect(() => {
+    if (foundIds.includes('peek-bot')) return;
+
+    const showNudge = () => {
+      const msg = NUDGE_QUOTES[nudgeIdxRef.current % NUDGE_QUOTES.length];
+      nudgeIdxRef.current += 1;
+      setSleeping(false);
+      setPeeking(true);
+      setQuote(msg);
+      if (hideTimerRef.current) window.clearTimeout(hideTimerRef.current);
+      hideTimerRef.current = window.setTimeout(() => setQuote(null), CLICK_DISPLAY_MS);
+    };
+
+    const firstTimer = window.setTimeout(showNudge, 5000);
+    const repeatTimer = window.setInterval(showNudge, 28000);
+
+    return () => {
+      window.clearTimeout(firstTimer);
+      window.clearInterval(repeatTimer);
+    };
+  }, [foundIds]);
+
   const drawFromDeck = (pool: string[]) => {
     if (quoteDeckRef.current.length === 0) {
-      let next = shuffle(pool);
-      // Avoid repeating the immediately preceding quote across deck reshuffles
+      const next = shuffle(pool);
       if (next.length > 1 && next[0] === lastQuoteRef.current) {
         [next[0], next[next.length - 1]] = [next[next.length - 1], next[0]];
       }
@@ -122,14 +152,12 @@ export function PeekingBot({ onClickBot, theme, waveTrigger, customQuote, foundI
       .filter((id) => !foundIds.includes(id))
       .map((id) => EGG_HINTS[id]);
 
-    // When secrets remain, alternate between undiscovered hints and fresh quotes
     if (missingHints.length > 0 && turn % 2 === 0) {
       const hint = missingHints[Math.floor(turn / 2) % missingHints.length];
       lastQuoteRef.current = hint;
       return hint;
     }
 
-    // After 12/12, mix the celebratory quips into the big non-repeating deck once
     if (missingHints.length === 0 && !masterShownRef.current) {
       masterShownRef.current = true;
       quoteDeckRef.current = shuffle([...MASTER_QUOTES, ...GENERAL_QUOTES]);
@@ -144,7 +172,7 @@ export function PeekingBot({ onClickBot, theme, waveTrigger, customQuote, foundI
     setPeeking(true);
     setQuote(pickSmartMessage());
     if (hideTimerRef.current) window.clearTimeout(hideTimerRef.current);
-    hideTimerRef.current = window.setTimeout(() => setQuote(null), 3800);
+    hideTimerRef.current = window.setTimeout(() => setQuote(null), CLICK_DISPLAY_MS);
   };
 
   useEffect(() => {
@@ -160,7 +188,7 @@ export function PeekingBot({ onClickBot, theme, waveTrigger, customQuote, foundI
     setPeeking(true);
     setQuote(customQuote.text);
     if (hideTimerRef.current) window.clearTimeout(hideTimerRef.current);
-    hideTimerRef.current = window.setTimeout(() => setQuote(null), 3200);
+    hideTimerRef.current = window.setTimeout(() => setQuote(null), CUSTOM_DISPLAY_MS);
   }, [customQuote]);
 
   const handleClick = () => {

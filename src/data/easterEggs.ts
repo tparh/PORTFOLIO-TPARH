@@ -1,15 +1,12 @@
 export type EggId =
-  | 'ping-dot'
-  | 'title-click'
   | 'peek-bot'
-  | 'logo-hold'
+  | 'text-highlight'
   | 'footer-glyph'
+  | 'logo-hold'
   | 'mini-terminal'
+  | 'snake-game'
   | 'matrix-mode'
   | 'party-code'
-  | 'console-egg'
-  | 'text-highlight'
-  | 'tab-wanderer'
   | 'lost-packet';
 
 export interface EasterEggMeta {
@@ -23,26 +20,10 @@ export interface EasterEggMeta {
 
 export const EASTER_EGGS: EasterEggMeta[] = [
   {
-    id: 'ping-dot',
-    title: 'Live Status Check',
-    difficulty: 'Easy',
-    hint: 'Single-click the availability badge right above Parth’s name on Home.',
-    cheat: 'Click the "Open to SWE internships & roles" pill above the main heading.',
-    actionLabel: 'Check status',
-  },
-  {
-    id: 'title-click',
-    title: 'Secret Alias Cycle',
-    difficulty: 'Easy',
-    hint: 'Tap the big "Parth Thakre" heading 3 times quickly.',
-    cheat: 'Triple-click the main H1 name heading on Home to cycle engineer aliases.',
-    actionLabel: 'Cycle alias',
-  },
-  {
     id: 'peek-bot',
     title: 'The Peeking Bot',
     difficulty: 'Easy',
-    hint: 'Someone tiny lives in the bottom-right corner and whispers hints when clicked.',
+    hint: 'Someone tiny lives in the bottom-right corner and might say "psst!" if you ignore it.',
     cheat: 'Click the peeking robot clinging to the bottom-right edge of the screen.',
     actionLabel: 'Say hi',
   },
@@ -58,8 +39,8 @@ export const EASTER_EGGS: EasterEggMeta[] = [
     id: 'footer-glyph',
     title: 'Sneaky Footer Glyph',
     difficulty: 'Playful',
-    hint: 'Look closely at the copyright line at the very bottom — one tiny symbol hides there.',
-    cheat: 'Click the subtle π symbol tucked at the end of the footer copyright text.',
+    hint: 'Look closely at the copyright line at the very bottom — one math symbol hides there.',
+    cheat: 'Click the visible π symbol tucked at the end of the footer copyright line.',
     actionLabel: 'Spot glyph',
   },
   {
@@ -79,6 +60,14 @@ export const EASTER_EGGS: EasterEggMeta[] = [
     actionLabel: 'Open shell',
   },
   {
+    id: 'snake-game',
+    title: 'Terminal Snake',
+    difficulty: 'Playful',
+    hint: 'A classic arcade game hides inside the Ctrl+K terminal. Can you name it?',
+    cheat: 'Open the Ctrl+K shell and run: snake (play with Arrow keys or WASD).',
+    actionLabel: 'Play Snake',
+  },
+  {
     id: 'matrix-mode',
     title: 'Phosphor Override',
     difficulty: 'Hidden',
@@ -95,27 +84,11 @@ export const EASTER_EGGS: EasterEggMeta[] = [
     actionLabel: 'Fire cannons',
   },
   {
-    id: 'tab-wanderer',
-    title: 'Miss You Already',
-    difficulty: 'Hidden',
-    hint: 'Leave this browser tab for a second, watch the tab title, then come right back.',
-    cheat: 'Switch to another tab (or minimize Chrome) and return to this portfolio tab.',
-    actionLabel: 'Welcome back',
-  },
-  {
     id: 'lost-packet',
     title: '404 Voyager',
     difficulty: 'Hidden',
     hint: 'Try visiting a page that does not exist (like adding #/oops to the URL).',
     cheat: 'Navigate to #/lost (or any unknown hash route) to meet the 404 Lost Packet.',
     actionLabel: 'Visit 404',
-  },
-  {
-    id: 'console-egg',
-    title: 'DevTools Whisper',
-    difficulty: 'Hidden',
-    hint: 'Curious devs open F12 Console — there is a tiny JS helper waiting for you.',
-    cheat: 'Open Browser DevTools Console and run window.findSecret().',
-    actionLabel: 'Run helper',
   },
 ];

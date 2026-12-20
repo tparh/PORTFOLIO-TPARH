@@ -1,6 +1,6 @@
 # Parth Thakre — Portfolio Website
 
-A multi-route portfolio built with **React**, **TypeScript**, **React Router**, **Vite**, **Tailwind CSS**, and **Framer Motion** — focused on backend engineering, distributed systems, Generative AI/RAG, observability, and problem solving, with **12 playful easter eggs**, tailored effects per interaction, and a built-in cheats guide.
+A multi-route portfolio built with **React**, **TypeScript**, **React Router**, **Vite**, **Tailwind CSS**, and **Framer Motion** — focused on backend engineering, distributed systems, Generative AI/RAG, observability, and problem solving, with **9 unique easter eggs** (including a playable **Terminal Snake** game!), tailored effects per interaction, and a built-in cheats guide.
 
 ## Routes
 
@@ -10,28 +10,24 @@ A multi-route portfolio built with **React**, **TypeScript**, **React Router**, 
 - **`/skills`:** Interactive, domain-filterable skill matrix (`Systems & Backend`, `AI & RAG`, `Data & Infra`, `Languages & UI`).
 - **`/education`:** Dedicated academic timeline (GHRCE B.Tech IT `8.56/10` & Government Polytechnic Nagpur Diploma E&TC `85.85%`).
 - **`/contact`:** Live telemetry & reaction console (`Wave`, `Ping`, `Coffee`), one-click copy email with confetti, direct `mailto:`, and quick message form.
+- **`#/lost` (404):** Custom **404 Lost Packet** easter egg page.
 
-## 12 Unique Hidden Easter Eggs
+## 9 Unique Hidden Easter Eggs
 
-Every secret uses a **completely distinct** browser or UI mechanic:
-
-1. **Live Status Check** — Single-click the availability badge above Parth's name
-2. **Secret Alias Cycle** — Triple-click the "Parth Thakre" heading
-3. **The Peeking Bot** — Click the corner mascot (smart hints + 27 non-repeating quotes!)
-4. **Copycat Catch** — Highlight/select text anywhere on the page
-5. **Sneaky Footer Glyph** — Spot & click the tiny `π` in the footer copyright line
-6. **Hover-Hold Barrel Roll** — Hover & hold the `PT` logo for 1s for a 360° spin
-7. **Secret Shell** — Press `Ctrl+K` / `Cmd+K` (or click `>_` in the header)
-8. **Phosphor Override** — Run `matrix` inside the secret shell
-9. **Party-Pop Cheat Code** — Enter the Konami code or type `party`
-10. **Miss You Already** — Switch browser tab & come right back
-11. **404 Voyager** — Visit any missing hash route (e.g., `#/lost`)
-12. **DevTools Whisper** — Open Console and run `window.findSecret()`
+1. **The Peeking Bot** — Click the corner mascot (nudges `"Psst!"` if unnoticed, smart hints + 27 non-repeating quotes!)
+2. **Copycat Catch** — Highlight/select text anywhere on the page
+3. **Sneaky Footer Glyph** — Spot & click the visible `π` badge in the footer copyright line
+4. **Hover-Hold Barrel Roll** — Hover & hold the `PT` logo for 1s for a 360° spin
+5. **Secret Shell** — Press `Ctrl+K` / `Cmd+K` (or click `>_` in the header)
+6. **Terminal Snake** — Run `snake` inside the secret shell (Arrow keys / WASD + high score saved!)
+7. **Phosphor Override** — Run `matrix` inside the secret shell
+8. **Party-Pop Cheat Code** — Enter the Konami code or type `party`
+9. **404 Voyager** — Visit any missing hash route (e.g., `#/lost`)
 
 ## Assets
 
 - `public/parth.jpg` and `public/vnit-certificate.pdf` live directly in `public/`.
-- To update your resume later, just replace **`RESUME.pdf`** in the repo root and run `npm run dev` or `npm run build` — `scripts/sync-assets.mjs` syncs it automatically to `public/resume.pdf`.
+- To update your resume later, replace **`RESUME.pdf`** in the repo root and run `npm run dev` or `npm run build` — `scripts/sync-assets.mjs` syncs it automatically to `public/resume.pdf`.
 
 ## Local Commands
 

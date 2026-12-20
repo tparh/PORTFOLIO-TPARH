@@ -27,14 +27,12 @@ import {
   launchCoffeeSparkles,
   launchGoldShower,
   launchMatrixPulse,
-  launchTechBurst,
   launchPartyCannons,
   launchFinaleCelebration,
 } from './utils/confetti';
 
 const STORAGE_THEME = 'pt-theme';
-const STORAGE_EGGS = 'pt-found-eggs-v4';
-const DEFAULT_TITLE = 'Parth Thakre — Software Engineer · Backend, Distributed Systems & AI';
+const STORAGE_EGGS = 'pt-found-eggs-v5';
 const KONAMI = [
   'ArrowUp',
   'ArrowUp',
@@ -70,12 +68,6 @@ function getInitialEggs(): EggId[] {
   }
 }
 
-declare global {
-  interface Window {
-    findSecret?: () => string;
-  }
-}
-
 interface ToastState {
   id: number;
   title: string;
@@ -95,17 +87,16 @@ function PortfolioShell() {
   const [logoMorphed, setLogoMorphed] = useState(false);
   const [diagramProject, setDiagramProject] = useState<ProjectItem | null>(null);
   const [terminalOpen, setTerminalOpen] = useState(false);
+  const [startInSnake, setStartInSnake] = useState(false);
   const [guideOpen, setGuideOpen] = useState(false);
   const [botWaveTrigger, setBotWaveTrigger] = useState(0);
   const [botCustomQuote, setBotCustomQuote] = useState<{ id: number; text: string } | null>(null);
-  const [aliasPulseTrigger, setAliasPulseTrigger] = useState(0);
   const [rolling, setRolling] = useState(false);
   const [toast, setToast] = useState<ToastState | null>(null);
 
   const toastTimerRef = useRef<number | null>(null);
   const konamiIdxRef = useRef(0);
   const typedPartyRef = useRef('');
-  const wasHiddenRef = useRef(false);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
@@ -152,8 +143,8 @@ function PortfolioShell() {
         if (next.length === EASTER_EGGS.length) {
           launchFinaleCelebration();
           showToast(
-            `🏆 All ${EASTER_EGGS.length}/${EASTER_EGGS.length} Secrets Unlocked!`,
-            'Every unique mechanic discovered — legend status achieved!',
+            `All ${EASTER_EGGS.length}/${EASTER_EGGS.length} Secrets Unlocked!`,
+            'Every unique secret discovered — legend status achieved!',
             true
           );
         } else {
@@ -171,7 +162,6 @@ function PortfolioShell() {
     [showToast]
   );
 
-  // Smooth theme toggle (no longer an easter egg)
   const toggleTheme = useCallback(() => {
     setLogoMorphed((v) => !v);
     setTheme((current) => {
@@ -182,7 +172,6 @@ function PortfolioShell() {
     });
   }, [lastNormalTheme]);
 
-  // Unique mechanic: hover & hold PT logo 1s -> 360° barrel roll
   const triggerBarrelRoll = useCallback(() => {
     setRolling(false);
     window.requestAnimationFrame(() => {
@@ -216,10 +205,9 @@ function PortfolioShell() {
     });
   }, [unlockEgg]);
 
-  // Fun bonus shell commands (not duplicate secrets!)
   const triggerBonusCoffee = useCallback(() => {
     launchCoffeeSparkles({ x: 0.5, y: 0.78 });
-    showToast('Bonus · Espresso Compiled', '☕ +20 focus! (Just a shell perk.)');
+    showToast('Bonus · Espresso Compiled', '+20 focus! (Just a shell perk.)');
   }, [showToast]);
 
   const triggerBonusSudoHire = useCallback(() => {
@@ -227,7 +215,17 @@ function PortfolioShell() {
     showToast('Bonus · ACCESS GRANTED', 'Root perk unlocked — inbox is open!');
   }, [showToast]);
 
-  // Unique mechanic: Highlighting text anywhere on the page catches the bot's attention
+  const handleNewSnakeHighScore = useCallback(
+    (score: number) => {
+      if (score >= 3) {
+        launchGoldShower();
+        showToast(`New Snake High Score: ${score}!`, 'Retro arcade skills confirmed.');
+      }
+    },
+    [showToast]
+  );
+
+  // Highlighting text anywhere on the page catches the bot's attention
   useEffect(() => {
     let debounceId: number | null = null;
     const onSelectionChange = () => {
@@ -250,57 +248,12 @@ function PortfolioShell() {
     };
   }, [unlockEgg]);
 
-  // Unique mechanic: Switching browser tab & coming back triggers a warm welcome
-  useEffect(() => {
-    const onVisibility = () => {
-      if (document.hidden) {
-        wasHiddenRef.current = true;
-        document.title = 'Come back! (•_•)';
-      } else if (wasHiddenRef.current) {
-        wasHiddenRef.current = false;
-        document.title = DEFAULT_TITLE;
-        launchGoldShower();
-        unlockEgg('tab-wanderer', {
-          skipDefaultPop: true,
-          customSubtitle: 'Welcome back, explorer!',
-        });
-      }
-    };
-    document.addEventListener('visibilitychange', onVisibility);
-    return () => {
-      document.removeEventListener('visibilitychange', onVisibility);
-      document.title = DEFAULT_TITLE;
-    };
-  }, [unlockEgg]);
-
-  // Unique mechanic: DevTools Console Whisper
-  useEffect(() => {
-    console.log(
-      `%c  PT %c Hey curious dev! Found the console?\n%cRun %cwindow.findSecret()%c to unlock a secret. Or press Ctrl+K on the page!`,
-      'background:#272522;color:#faf9f6;font-weight:800;padding:3px 6px;border-radius:4px;font-family:monospace;',
-      'color:#9a5b13;font-weight:700;font-family:monospace;',
-      'color:#6f6c64;font-family:monospace;',
-      'color:#d97706;font-weight:700;font-family:monospace;',
-      'color:#6f6c64;font-family:monospace;'
-    );
-    window.findSecret = () => {
-      launchTechBurst();
-      unlockEgg('console-egg', {
-        skipDefaultPop: true,
-        customSubtitle: 'Classic DevTools explorer!',
-      });
-      return '🎉 200 OK — Console secret unlocked! Check the top-right counter.';
-    };
-    return () => {
-      delete window.findSecret;
-    };
-  }, [unlockEgg]);
-
   // Global keyboard shortcuts: Ctrl/Cmd+K shell + Konami / "party"
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
+        setStartInSnake(false);
         setTerminalOpen((open) => {
           const next = !open;
           if (next) unlockEgg('mini-terminal', { skipDefaultPop: true });
@@ -342,17 +295,6 @@ function PortfolioShell() {
 
   const handleTriggerFromGuide = (id: EggId) => {
     switch (id) {
-      case 'ping-dot':
-        setGuideOpen(false);
-        navigate('/');
-        unlockEgg('ping-dot');
-        break;
-      case 'title-click':
-        setGuideOpen(false);
-        navigate('/');
-        setAliasPulseTrigger((n) => n + 1);
-        unlockEgg('title-click');
-        break;
       case 'peek-bot':
         setGuideOpen(false);
         setBotWaveTrigger((n) => n + 1);
@@ -372,7 +314,7 @@ function PortfolioShell() {
         launchMicroPop({ x: 0.38, y: 0.92 });
         unlockEgg('footer-glyph', {
           skipDefaultPop: true,
-          customSubtitle: 'Sharp eyes — spotted the sneaky π glyph!',
+          customSubtitle: 'Sharp eyes — spotted the π glyph!',
         });
         break;
       case 'logo-hold':
@@ -381,8 +323,14 @@ function PortfolioShell() {
         break;
       case 'mini-terminal':
         setGuideOpen(false);
+        setStartInSnake(false);
         setTerminalOpen(true);
         unlockEgg('mini-terminal', { skipDefaultPop: true });
+        break;
+      case 'snake-game':
+        setGuideOpen(false);
+        setStartInSnake(true);
+        setTerminalOpen(true);
         break;
       case 'matrix-mode':
         toggleMatrix();
@@ -390,24 +338,9 @@ function PortfolioShell() {
       case 'party-code':
         triggerParty();
         break;
-      case 'tab-wanderer':
-        launchGoldShower();
-        unlockEgg('tab-wanderer', {
-          skipDefaultPop: true,
-          customSubtitle: 'Welcome back, explorer!',
-        });
-        break;
       case 'lost-packet':
         setGuideOpen(false);
         navigate('/lost');
-        break;
-      case 'console-egg':
-        if (typeof window.findSecret === 'function') {
-          console.log(window.findSecret());
-        } else {
-          launchTechBurst();
-          unlockEgg('console-egg', { skipDefaultPop: true });
-        }
         break;
     }
   };
@@ -433,6 +366,7 @@ function PortfolioShell() {
         theme={theme}
         onToggleTheme={toggleTheme}
         onOpenTerminal={() => {
+          setStartInSnake(false);
           setTerminalOpen(true);
           unlockEgg('mini-terminal', { skipDefaultPop: true });
         }}
@@ -487,7 +421,6 @@ function PortfolioShell() {
                     onOpenDiagram={setDiagramProject}
                     foundCount={foundIds.length}
                     totalEggs={EASTER_EGGS.length}
-                    aliasPulseTrigger={aliasPulseTrigger}
                   />
                 }
               />
@@ -522,6 +455,7 @@ function PortfolioShell() {
                   <NotFoundPage
                     onUnlockEgg={unlockEgg}
                     onOpenTerminal={() => {
+                      setStartInSnake(false);
                       setTerminalOpen(true);
                       unlockEgg('mini-terminal', { skipDefaultPop: true });
                     }}
@@ -572,22 +506,27 @@ function PortfolioShell() {
           </div>
 
           <div className="flex flex-col items-center justify-between gap-2 text-xs text-[var(--ink-muted)] sm:flex-row">
-            <p>
-              © {new Date().getFullYear()} {PROFILE.name}. Built with React, TypeScript &amp; Tailwind CSS.{' '}
+            <p className="flex items-center gap-1.5">
+              <span>© {new Date().getFullYear()} {PROFILE.name}. Built with React, TypeScript &amp; Tailwind CSS.</span>
               <button
                 type="button"
                 onClick={() => {
-                  launchMicroPop({ x: 0.38, y: 0.92 });
+                  launchMicroPop({ x: 0.42, y: 0.92 });
                   unlockEgg('footer-glyph', {
                     skipDefaultPop: true,
-                    customSubtitle: 'Sharp eyes — spotted the sneaky π glyph!',
+                    customSubtitle: 'Sharp eyes — spotted the π glyph!',
                   });
                 }}
-                aria-label="Sneaky footer glyph"
+                aria-label="Sneaky footer glyph π"
                 title="π"
-                className="ml-0.5 inline-block font-mono text-[11px] opacity-35 transition-all hover:scale-125 hover:opacity-100 hover:text-[var(--amber)] cursor-pointer"
+                className="inline-flex h-5 w-5 items-center justify-center rounded border font-serif text-[14px] font-bold leading-none transition-all hover:scale-115 hover:border-[var(--amber)] cursor-pointer"
+                style={{
+                  color: 'var(--amber)',
+                  borderColor: 'var(--border-strong)',
+                  backgroundColor: 'var(--surface-subtle)',
+                }}
               >
-                π
+                &pi;
               </button>
             </p>
             <p className="font-mono text-[11px]">
@@ -612,13 +551,19 @@ function PortfolioShell() {
 
       <SecretTerminal
         open={terminalOpen}
-        onClose={() => setTerminalOpen(false)}
+        startInSnake={startInSnake}
+        onSnakeStarted={() => setStartInSnake(false)}
+        onClose={() => {
+          setTerminalOpen(false);
+          setStartInSnake(false);
+        }}
         onUnlockEgg={unlockEgg}
         onToggleMatrix={toggleMatrix}
         onTriggerParty={triggerParty}
         onTriggerCoffee={triggerBonusCoffee}
         onTriggerFlip={triggerBarrelRoll}
         onTriggerSudoHire={triggerBonusSudoHire}
+        onNewSnakeHighScore={handleNewSnakeHighScore}
         onOpenGuide={() => setGuideOpen(true)}
         foundCount={foundIds.length}
         totalEggs={EASTER_EGGS.length}

@@ -1,6 +1,4 @@
-import { useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
 import {
   FileText,
   Download,
@@ -18,7 +16,6 @@ import {
 } from 'lucide-react';
 import { ProjectsSection } from '../components/ProjectsSection';
 import { PROFILE, type ProjectItem } from '../data/portfolio';
-import { launchUnlockSpark } from '../utils/confetti';
 import type { EggId } from '../data/easterEggs';
 
 interface HomePageProps {
@@ -27,23 +24,7 @@ interface HomePageProps {
   onOpenDiagram: (project: ProjectItem) => void;
   foundCount: number;
   totalEggs: number;
-  aliasPulseTrigger: number;
 }
-
-const STATUS_MESSAGES = [
-  '200 OK · Coffee: 84%',
-  'All 7 microservices healthy.',
-  'Ping: 11ms · Building cool stuff',
-  'Zero segfaults today!',
-];
-
-const FUN_ALIASES = [
-  'Parth Thakre',
-  'Packet Wrangler',
-  'Bug Whisperer',
-  'Caffeine Compiler',
-  'Latency Chaser',
-];
 
 const EXPLORE_LINKS = [
   {
@@ -84,55 +65,7 @@ export function HomePage({
   onOpenDiagram,
   foundCount,
   totalEggs,
-  aliasPulseTrigger,
 }: HomePageProps) {
-  const [statusNote, setStatusNote] = useState<string | null>(null);
-  const [statusIdx, setStatusIdx] = useState(0);
-  const [aliasIdx, setAliasIdx] = useState(0);
-  const tapCountRef = useRef(0);
-  const tapTimerRef = useRef<number | null>(null);
-  const statusTimerRef = useRef<number | null>(null);
-  const aliasResetRef = useRef<number | null>(null);
-  const prevTriggerRef = useRef(aliasPulseTrigger);
-
-  if (aliasPulseTrigger !== prevTriggerRef.current) {
-    prevTriggerRef.current = aliasPulseTrigger;
-    const next = (aliasIdx + 1) % FUN_ALIASES.length;
-    setAliasIdx(next === 0 ? 1 : next);
-    if (aliasResetRef.current) window.clearTimeout(aliasResetRef.current);
-    aliasResetRef.current = window.setTimeout(() => setAliasIdx(0), 3800);
-  }
-
-  const handleStatusClick = () => {
-    const msg = STATUS_MESSAGES[statusIdx % STATUS_MESSAGES.length];
-    setStatusIdx((i) => i + 1);
-    setStatusNote(msg);
-    onUnlockEgg('ping-dot');
-    if (statusTimerRef.current) window.clearTimeout(statusTimerRef.current);
-    statusTimerRef.current = window.setTimeout(() => setStatusNote(null), 2600);
-  };
-
-  const handleTitleClick = () => {
-    tapCountRef.current += 1;
-    if (tapTimerRef.current) window.clearTimeout(tapTimerRef.current);
-
-    if (tapCountRef.current >= 3) {
-      tapCountRef.current = 0;
-      const next = (aliasIdx + 1) % FUN_ALIASES.length;
-      setAliasIdx(next === 0 ? 1 : next);
-      launchUnlockSpark({ x: 0.3, y: 0.28 });
-      onUnlockEgg('title-click');
-      if (aliasResetRef.current) window.clearTimeout(aliasResetRef.current);
-      aliasResetRef.current = window.setTimeout(() => setAliasIdx(0), 3800);
-    } else {
-      tapTimerRef.current = window.setTimeout(() => {
-        tapCountRef.current = 0;
-      }, 700);
-    }
-  };
-
-  const displayName = FUN_ALIASES[aliasIdx];
-
   return (
     <div>
       {/* Top Split: Parth Thakre on Left | Compact About + DSA on Right */}
@@ -158,11 +91,8 @@ export function HomePage({
 
               <div className="min-w-0 flex-1">
                 <div className="mb-1.5 flex flex-wrap items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={handleStatusClick}
-                    title="Click to check live status"
-                    className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10.5px] font-medium transition-colors hover:border-[var(--accent)] cursor-pointer"
+                  <span
+                    className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10.5px] font-medium"
                     style={{
                       backgroundColor: 'var(--accent-soft)',
                       borderColor: 'var(--accent-border)',
@@ -170,27 +100,12 @@ export function HomePage({
                     }}
                   >
                     <span className="h-1.5 w-1.5 rounded-full status-pulse" style={{ backgroundColor: 'var(--accent)' }} />
-                    {statusNote ?? PROFILE.availability}
-                  </button>
+                    {PROFILE.availability}
+                  </span>
                 </div>
 
-                <h1
-                  onClick={handleTitleClick}
-                  title="Psst... tap 3× quickly"
-                  className="inline-block cursor-pointer select-none text-2xl font-extrabold tracking-tight sm:text-3xl text-[var(--ink)]"
-                >
-                  <AnimatePresence mode="wait" initial={false}>
-                    <motion.span
-                      key={displayName}
-                      initial={{ opacity: 0, y: 5 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -5 }}
-                      transition={{ duration: 0.14 }}
-                      className="inline-block"
-                    >
-                      {displayName}
-                    </motion.span>
-                  </AnimatePresence>
+                <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl text-[var(--ink)]">
+                  {PROFILE.name}
                 </h1>
 
                 <p className="mt-0.5 font-mono text-[11.5px] font-medium text-[var(--ink-secondary)]">
@@ -204,7 +119,7 @@ export function HomePage({
               </div>
             </div>
 
-            {/* Action Buttons */}
+            {/* Action Buttons: Resume · GitHub · LinkedIn · Contact */}
             <div className="mt-5 flex flex-wrap items-center gap-2">
               <div
                 className="inline-flex overflow-hidden rounded-lg border"
@@ -270,9 +185,7 @@ export function HomePage({
           </div>
 
           {/* RIGHT: Compact About + DSA Summary Card */}
-          <div
-            className="card-surface flex flex-col justify-between rounded-2xl p-4 sm:p-5 md:col-span-5"
-          >
+          <div className="card-surface flex flex-col justify-between rounded-2xl p-4 sm:p-5 md:col-span-5">
             <div>
               <div className="mb-2 flex items-center justify-between">
                 <span className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
