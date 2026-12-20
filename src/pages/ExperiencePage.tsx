@@ -161,7 +161,7 @@ export function ExperiencePage({
                       style={{
                         borderColor: 'var(--accent)',
                         backgroundColor: 'var(--accent)',
-                        color: '#052016',
+                        color: 'var(--accent-ink)',
                       }}
                     >
                       <Award className="h-3.5 w-3.5" />

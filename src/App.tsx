@@ -11,6 +11,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, Trophy } from 'lucide-react';
 import { Navbar, type ThemeMode } from './components/Navbar';
 import { HomePage } from './pages/HomePage';
+import { ProjectsPage } from './pages/ProjectsPage';
 import { ExperiencePage } from './pages/ExperiencePage';
 import { SkillsPage } from './pages/SkillsPage';
 import { EducationPage } from './pages/EducationPage';
@@ -114,7 +115,7 @@ function PortfolioShell() {
     if (metaTheme) {
       metaTheme.setAttribute(
         'content',
-        theme === 'light' ? '#f8faf8' : theme === 'matrix' ? '#030805' : '#080d0b'
+        theme === 'light' ? '#faf9f6' : theme === 'matrix' ? '#030805' : '#121210'
       );
     }
   }, [theme]);
@@ -190,11 +191,11 @@ function PortfolioShell() {
   useEffect(() => {
     console.log(
       `%c  PT %c Hey curious dev! Found the console?\n%cRun %cwindow.findSecret()%c to unlock a secret. Or press Ctrl+K on the page!`,
-      'background:#059669;color:#052016;font-weight:800;padding:3px 6px;border-radius:4px;font-family:monospace;',
-      'color:#059669;font-weight:700;font-family:monospace;',
-      'color:#607067;font-family:monospace;',
+      'background:#272522;color:#faf9f6;font-weight:800;padding:3px 6px;border-radius:4px;font-family:monospace;',
+      'color:#9a5b13;font-weight:700;font-family:monospace;',
+      'color:#6f6c64;font-family:monospace;',
       'color:#d97706;font-weight:700;font-family:monospace;',
-      'color:#607067;font-family:monospace;'
+      'color:#6f6c64;font-family:monospace;'
     );
     window.findSecret = () => {
       unlockEgg('console-egg');
@@ -381,6 +382,15 @@ function PortfolioShell() {
                 }
               />
               <Route
+                path="/projects"
+                element={
+                  <ProjectsPage
+                    onOpenDiagram={setDiagramProject}
+                    onUnlockEgg={unlockEgg}
+                  />
+                }
+              />
+              <Route
                 path="/experience"
                 element={<ExperiencePage onUnlockEgg={unlockEgg} />}
               />
@@ -486,10 +496,11 @@ function PortfolioShell() {
         {toast && (
           <motion.div
             key={toast.id}
-            initial={{ opacity: 0, y: 20, scale: 0.94 }}
+            initial={{ opacity: 0, y: 16, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 12, scale: 0.94 }}
-            className="fixed bottom-5 left-1/2 z-50 w-[calc(100%-2.5rem)] max-w-sm -translate-x-1/2 rounded-xl border px-4 py-3 shadow-lg backdrop-blur-md"
+            exit={{ opacity: 0, y: 10, scale: 0.96 }}
+            transition={{ duration: 0.16, ease: 'easeOut' }}
+            className="fixed bottom-5 left-1/2 z-50 w-[calc(100%-2.5rem)] max-w-sm -translate-x-1/2 rounded-xl border px-4 py-3 shadow-lg will-change-transform"
             style={{
               backgroundColor: 'var(--surface)',
               borderColor: toast.finale ? 'var(--amber-border)' : 'var(--accent-border)',

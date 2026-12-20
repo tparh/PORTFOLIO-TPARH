@@ -37,16 +37,19 @@ export function SecretTerminal({
     { type: 'accent', text: 'parth@portfolio:~$ welcome! Type "help" to see commands.' },
   ]);
   const inputRef = useRef<HTMLInputElement>(null);
-  const bottomRef = useRef<HTMLDivElement>(null);
+  const logRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (open) {
-      window.setTimeout(() => inputRef.current?.focus(), 60);
-    }
+    if (!open) return;
+    // Wait for fast open animation to settle before focusing so there's zero jank
+    const t = window.setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 180);
+    return () => window.clearTimeout(t);
   }, [open]);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+    if (logRef.current) {
+      logRef.current.scrollTop = logRef.current.scrollHeight;
+    }
   }, [lines]);
 
   useEffect(() => {
@@ -78,14 +81,8 @@ export function SecretTerminal({
         break;
       case 'whoami':
         push([
-          {
-            type: 'accent',
-            text: `${PROFILE.name} — ${PROFILE.role} (${PROFILE.location})`,
-          },
-          {
-            type: 'out',
-            text: 'Backend · Distributed Systems · GenAI/RAG · 750+ LeetCode (1680 rating).',
-          },
+          { type: 'accent', text: `${PROFILE.name} — ${PROFILE.role} (${PROFILE.location})` },
+          { type: 'out', text: 'Backend · Distributed Systems · GenAI/RAG · 750+ LeetCode (1680 rating).' },
         ]);
         break;
       case 'projects':
@@ -107,12 +104,7 @@ export function SecretTerminal({
       case 'matrix':
         onToggleMatrix();
         onUnlockEgg('matrix-mode');
-        push([
-          {
-            type: 'accent',
-            text: 'Phosphor CRT override toggled. Secret unlocked!',
-          },
-        ]);
+        push([{ type: 'accent', text: 'Phosphor Matrix override toggled! Secret unlocked.' }]);
         break;
       case 'party':
         onTriggerParty();
@@ -120,28 +112,17 @@ export function SecretTerminal({
         push([{ type: 'accent', text: '🎉 Launching confetti cannons!' }]);
         break;
       case 'secrets':
-        push([
-          {
-            type: 'accent',
-            text: `Secrets discovered: ${foundCount}/${totalEggs}. Opening guide...`,
-          },
-        ]);
+        push([{ type: 'accent', text: `Secrets found: ${foundCount}/${totalEggs}. Opening guide...` }]);
         window.setTimeout(() => {
           onClose();
           onOpenGuide();
-        }, 420);
+        }, 260);
         break;
       case 'hire':
       case 'contact':
         push([
-          {
-            type: 'accent',
-            text: `Let's talk! Email: ${PROFILE.email}`,
-          },
-          {
-            type: 'out',
-            text: `LinkedIn: ${PROFILE.socials.linkedin}`,
-          },
+          { type: 'accent', text: `Let's talk! Email: ${PROFILE.email}` },
+          { type: 'out', text: `LinkedIn: ${PROFILE.socials.linkedin}` },
         ]);
         break;
       case 'clear':
@@ -166,37 +147,41 @@ export function SecretTerminal({
     <AnimatePresence>
       {open && (
         <motion.div
+          key="terminal-backdrop"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-sm"
+          transition={{ duration: 0.16, ease: 'easeOut' }}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          style={{ backgroundColor: 'rgba(8, 10, 15, 0.72)' }}
           onClick={onClose}
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 12 }}
+            key="terminal-dialog"
+            initial={{ opacity: 0, scale: 0.96, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 12 }}
-            transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-            className="flex w-full max-w-xl flex-col overflow-hidden rounded-2xl border font-mono text-xs"
+            exit={{ opacity: 0, scale: 0.97, y: 8 }}
+            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            className="flex w-full max-w-xl flex-col overflow-hidden rounded-2xl border font-mono text-xs will-change-transform"
             style={{
-              backgroundColor: '#0b100d',
-              borderColor: '#1f422e',
-              boxShadow: '0 24px 64px rgba(0,0,0,0.65)',
-              color: '#d4f5e2',
+              backgroundColor: '#0e1117',
+              borderColor: '#262d3b',
+              boxShadow: '0 22px 54px rgba(0,0,0,0.55)',
+              color: '#e2e8f0',
             }}
             onClick={(e) => e.stopPropagation()}
           >
             {/* Titlebar */}
             <div
               className="flex items-center justify-between border-b px-4 py-2.5"
-              style={{ borderColor: '#1c3626', backgroundColor: '#0f1713' }}
+              style={{ borderColor: '#1f2532', backgroundColor: '#131722' }}
             >
               <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-rose-500/80" />
-                <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
-                <span className="ml-2 inline-flex items-center gap-1.5 text-[11px] text-emerald-300/90">
-                  <Terminal className="h-3 w-3" />
+                <span className="h-2.5 w-2.5 rounded-full bg-rose-400/85" />
+                <span className="h-2.5 w-2.5 rounded-full bg-amber-400/85" />
+                <span className="h-2.5 w-2.5 rounded-full bg-stone-300/80" />
+                <span className="ml-2 inline-flex items-center gap-1.5 text-[11px] text-stone-300">
+                  <Terminal className="h-3 w-3 text-amber-300" />
                   parth@portfolio ~ bash
                 </span>
               </div>
@@ -204,7 +189,7 @@ export function SecretTerminal({
                 type="button"
                 onClick={onClose}
                 aria-label="Close terminal"
-                className="rounded-md p-1 text-emerald-200/70 hover:bg-emerald-500/15 hover:text-emerald-200 cursor-pointer"
+                className="rounded-md p-1 text-slate-400 hover:bg-white/10 hover:text-slate-100 cursor-pointer transition-colors"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -213,15 +198,15 @@ export function SecretTerminal({
             {/* Quick command pills */}
             <div
               className="flex flex-wrap gap-1.5 border-b px-4 py-2"
-              style={{ borderColor: '#172d20', backgroundColor: '#0d1410' }}
+              style={{ borderColor: '#1b202c', backgroundColor: '#10141d' }}
             >
               {QUICK_CMDS.map((c) => (
                 <button
                   key={c}
                   type="button"
                   onClick={() => runCommand(c)}
-                  className="rounded border px-2 py-0.5 text-[10.5px] transition-colors hover:bg-emerald-500/20 cursor-pointer"
-                  style={{ borderColor: '#214d35', color: '#79f2b1' }}
+                  className="rounded border px-2 py-0.5 text-[10.5px] transition-colors hover:bg-white/10 cursor-pointer"
+                  style={{ borderColor: '#3a3832', color: '#e7e5e0' }}
                 >
                   {c}
                 </button>
@@ -229,22 +214,24 @@ export function SecretTerminal({
             </div>
 
             {/* Output history */}
-            <div className="h-64 space-y-1.5 overflow-y-auto px-4 py-3 leading-relaxed">
+            <div
+              ref={logRef}
+              className="h-64 space-y-1.5 overflow-y-auto px-4 py-3 leading-relaxed"
+            >
               {lines.map((line, i) => (
                 <div
                   key={i}
                   className={
                     line.type === 'cmd'
-                      ? 'text-emerald-100/70'
+                      ? 'text-slate-400'
                       : line.type === 'accent'
-                      ? 'text-emerald-400'
-                      : 'text-emerald-100/90'
+                      ? 'text-amber-300'
+                      : 'text-stone-200'
                   }
                 >
                   {line.text}
                 </div>
               ))}
-              <div ref={bottomRef} />
             </div>
 
             {/* Prompt input */}
@@ -254,16 +241,16 @@ export function SecretTerminal({
                 runCommand(input);
               }}
               className="flex items-center gap-2 border-t px-4 py-2.5"
-              style={{ borderColor: '#1c3626', backgroundColor: '#0f1713' }}
+              style={{ borderColor: '#1f2532', backgroundColor: '#131722' }}
             >
-              <span className="text-emerald-400">$</span>
+              <span className="text-amber-300">$</span>
               <input
                 ref={inputRef}
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder='type "help", "matrix", "party"...'
-                className="flex-1 bg-transparent text-xs text-emerald-100 placeholder:text-emerald-200/35 focus:outline-none"
+                className="flex-1 bg-transparent text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none"
                 autoComplete="off"
                 spellCheck={false}
               />

@@ -48,18 +48,22 @@ export function SecretsGuideModal({
     <AnimatePresence>
       {open && (
         <motion.div
+          key="guide-backdrop"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-sm"
+          transition={{ duration: 0.16, ease: 'easeOut' }}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          style={{ backgroundColor: 'rgba(8, 10, 15, 0.72)' }}
           onClick={onClose}
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 14 }}
+            key="guide-dialog"
+            initial={{ opacity: 0, scale: 0.96, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 14 }}
-            transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-            className="flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border"
+            exit={{ opacity: 0, scale: 0.97, y: 8 }}
+            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            className="flex max-h-[86vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border will-change-transform"
             style={{
               backgroundColor: 'var(--surface)',
               borderColor: 'var(--border-strong)',
@@ -87,7 +91,7 @@ export function SecretsGuideModal({
                 type="button"
                 onClick={onClose}
                 aria-label="Close secrets guide"
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border text-[var(--ink-muted)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)] cursor-pointer"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border text-[var(--ink-muted)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)] cursor-pointer transition-colors"
                 style={{ borderColor: 'var(--border)' }}
               >
                 <X className="h-4 w-4" />
@@ -101,12 +105,10 @@ export function SecretsGuideModal({
             >
               <div className="flex flex-1 items-center gap-3 min-w-[180px]">
                 <div className="h-2 flex-1 overflow-hidden rounded-full" style={{ backgroundColor: 'var(--border)' }}>
-                  <motion.div
-                    initial={false}
-                    animate={{ width: `${progress}%` }}
-                    transition={{ type: 'spring', stiffness: 200, damping: 24 }}
-                    className="h-full rounded-full"
+                  <div
+                    className="h-full rounded-full transition-[width] duration-300 ease-out"
                     style={{
+                      width: `${progress}%`,
                       backgroundColor: foundIds.length === EASTER_EGGS.length ? 'var(--amber)' : 'var(--accent)',
                     }}
                   />
@@ -135,7 +137,7 @@ export function SecretsGuideModal({
                     type="button"
                     onClick={onReset}
                     title="Reset found secrets"
-                    className="inline-flex h-7 w-7 items-center justify-center rounded-lg border text-[var(--ink-muted)] hover:bg-[var(--surface)] hover:text-[var(--ink)] cursor-pointer"
+                    className="inline-flex h-7 w-7 items-center justify-center rounded-lg border text-[var(--ink-muted)] hover:bg-[var(--surface)] hover:text-[var(--ink)] cursor-pointer transition-colors"
                     style={{ borderColor: 'var(--border)' }}
                   >
                     <RotateCcw className="h-3 w-3" />
@@ -144,60 +146,60 @@ export function SecretsGuideModal({
               </div>
             </div>
 
-            {/* Playful "Are you sure?" confirmation prompt before revealing cheats */}
+            {/* Snappy confirmation banner (no jerky height animation) */}
             <AnimatePresence initial={false}>
               {confirmingCheats && !showCheats && (
                 <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: 'auto', opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  className="overflow-hidden border-b"
+                  key="confirm-cheats"
+                  initial={{ opacity: 0, y: -6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -4 }}
+                  transition={{ duration: 0.14, ease: 'easeOut' }}
+                  className="flex flex-col gap-3 border-b px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between"
                   style={{
                     borderColor: 'var(--amber-border)',
                     backgroundColor: 'var(--amber-soft)',
                   }}
                 >
-                  <div className="flex flex-col gap-3 px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="flex items-start gap-2.5">
-                      <HelpCircle className="mt-0.5 h-4 w-4 shrink-0" style={{ color: 'var(--amber)' }} />
-                      <div>
-                        <p className="text-xs font-bold text-[var(--ink)]">
-                          Wait — are you sure you want cheats?
-                        </p>
-                        <p className="text-[11px] text-[var(--ink-secondary)]">
-                          Don’t wanna try hunting a couple yourself first? The peeking bot in the corner gives subtle hints too!
-                        </p>
-                      </div>
+                  <div className="flex items-start gap-2.5">
+                    <HelpCircle className="mt-0.5 h-4 w-4 shrink-0" style={{ color: 'var(--amber)' }} />
+                    <div>
+                      <p className="text-xs font-bold text-[var(--ink)]">
+                        Wait — are you sure you want cheats?
+                      </p>
+                      <p className="text-[11px] text-[var(--ink-secondary)]">
+                        Don’t wanna try hunting a couple yourself first? The peeking bot gives hints too!
+                      </p>
                     </div>
-                    <div className="flex shrink-0 items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => setConfirmingCheats(false)}
-                        className="rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition-colors hover:bg-[var(--surface)] cursor-pointer"
-                        style={{
-                          backgroundColor: 'var(--accent)',
-                          borderColor: 'var(--accent)',
-                          color: '#052016',
-                        }}
-                      >
-                        Keep Hunting
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setConfirmingCheats(false);
-                          setShowCheats(true);
-                        }}
-                        className="rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition-colors hover:bg-[var(--surface)] cursor-pointer"
-                        style={{
-                          borderColor: 'var(--amber-border)',
-                          color: 'var(--amber)',
-                          backgroundColor: 'var(--surface)',
-                        }}
-                      >
-                        Show Cheats Anyway
-                      </button>
-                    </div>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setConfirmingCheats(false)}
+                      className="rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition-opacity hover:opacity-90 cursor-pointer"
+                      style={{
+                        backgroundColor: 'var(--accent)',
+                        borderColor: 'var(--accent)',
+                        color: 'var(--accent-ink)',
+                      }}
+                    >
+                      Keep Hunting
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setConfirmingCheats(false);
+                        setShowCheats(true);
+                      }}
+                      className="rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition-colors hover:bg-[var(--surface)] cursor-pointer"
+                      style={{
+                        borderColor: 'var(--amber-border)',
+                        color: 'var(--amber)',
+                        backgroundColor: 'var(--surface)',
+                      }}
+                    >
+                      Show Cheats Anyway
+                    </button>
                   </div>
                 </motion.div>
               )}
@@ -211,7 +213,7 @@ export function SecretsGuideModal({
                 return (
                   <div
                     key={egg.id}
-                    className="flex flex-col justify-between rounded-xl border p-3.5 transition-colors"
+                    className="flex flex-col justify-between rounded-xl border p-3.5 transition-colors duration-150"
                     style={{
                       backgroundColor: found ? 'var(--accent-soft)' : 'var(--surface-subtle)',
                       borderColor: found ? 'var(--accent-border)' : 'var(--border)',

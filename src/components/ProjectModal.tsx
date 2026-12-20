@@ -34,15 +34,17 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+          transition={{ duration: 0.16 }}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          style={{ backgroundColor: 'rgba(8, 10, 15, 0.78)' }}
           onClick={onClose}
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 12 }}
+            initial={{ opacity: 0, scale: 0.96, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 12 }}
-            transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-            className="flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border"
+            exit={{ opacity: 0, scale: 0.97, y: 6 }}
+            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            className="flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border will-change-transform"
             style={{
               backgroundColor: 'var(--surface)',
               borderColor: 'var(--border-strong)',
@@ -97,10 +99,10 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                       key={d.label}
                       type="button"
                       onClick={() => setActiveIdx(idx)}
-                      className="rounded-md px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer"
+                      className="rounded-md px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer"
                       style={{
                         backgroundColor: active ? 'var(--accent)' : 'transparent',
-                        color: active ? '#061510' : 'var(--ink-secondary)',
+                        color: active ? 'var(--accent-ink)' : 'var(--ink-secondary)',
                       }}
                     >
                       {d.label}
@@ -110,7 +112,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               </div>
             )}
 
-            <div className="overflow-auto p-4 sm:p-6" style={{ backgroundColor: '#f8faf9' }}>
+            <div className="overflow-auto p-4 sm:p-6" style={{ backgroundColor: '#f8fafc' }}>
               <img
                 src={current.src}
                 alt={`${project.name} ${current.label}`}

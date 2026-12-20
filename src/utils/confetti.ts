@@ -1,130 +1,92 @@
 import confetti from 'canvas-confetti';
 
-const PALETTE = ['#059669', '#10b981', '#34d399', '#6ee7b7', '#f59e0b', '#fbbf24', '#38bdf8', '#fb7185'];
+const PALETTE = ['#3b82f6', '#60a5fa', '#818cf8', '#f59e0b', '#fb7185', '#2dd4bf', '#a78bfa'];
 
-export function popConfetti(origin = { x: 0.5, y: 0.55 }, count = 58) {
-  // Primary punchy burst with mixed shapes
+// Lightweight, 60fps confetti bursts — avoids spamming heavy rAF loops while modals animate
+export function popConfetti(origin = { x: 0.5, y: 0.55 }, count = 48) {
   confetti({
     particleCount: count,
-    spread: 78,
-    startVelocity: 38,
-    gravity: 0.92,
-    ticks: 210,
-    scalar: 1.05,
-    shapes: ['circle', 'square'],
+    spread: 74,
+    startVelocity: 36,
+    gravity: 0.95,
+    decay: 0.92,
+    ticks: 165,
+    scalar: 0.95,
     origin,
     colors: PALETTE,
     zIndex: 130,
     disableForReducedMotion: true,
   });
-
-  // Secondary star shimmer burst
-  confetti({
-    particleCount: Math.max(12, Math.floor(count * 0.35)),
-    spread: 110,
-    startVelocity: 26,
-    gravity: 0.72,
-    ticks: 230,
-    scalar: 0.85,
-    shapes: ['star'],
-    origin,
-    colors: ['#34d399', '#fbbf24', '#f8fafc', '#10b981'],
-    zIndex: 130,
-    disableForReducedMotion: true,
-  });
 }
 
-export function launchUnlockSpark(origin = { x: 0.5, y: 0.75 }) {
+export function launchUnlockSpark(origin = { x: 0.5, y: 0.78 }) {
   confetti({
-    particleCount: 28,
-    spread: 60,
-    startVelocity: 32,
-    gravity: 0.95,
-    ticks: 165,
-    shapes: ['star', 'circle'],
+    particleCount: 24,
+    spread: 56,
+    startVelocity: 30,
+    gravity: 1,
+    decay: 0.91,
+    ticks: 130,
+    scalar: 0.85,
     origin,
-    colors: ['#10b981', '#34d399', '#fbbf24'],
+    colors: ['#60a5fa', '#818cf8', '#fbbf24', '#2dd4bf'],
     zIndex: 130,
     disableForReducedMotion: true,
   });
 }
 
 export function launchPartyCannons() {
-  // Immediate twin center-angled fan pop
-  confetti({
-    particleCount: 65,
-    angle: 62,
-    spread: 62,
-    startVelocity: 52,
-    origin: { x: 0.02, y: 0.78 },
-    colors: PALETTE,
-    shapes: ['circle', 'square', 'star'],
-    ticks: 240,
-    zIndex: 130,
-    disableForReducedMotion: true,
-  });
-  confetti({
-    particleCount: 65,
-    angle: 118,
-    spread: 62,
-    startVelocity: 52,
-    origin: { x: 0.98, y: 0.78 },
-    colors: PALETTE,
-    shapes: ['circle', 'square', 'star'],
-    ticks: 240,
-    zIndex: 130,
-    disableForReducedMotion: true,
-  });
-
-  // Sustained celebratory ribbon stream
-  const end = Date.now() + 1450;
-  const frame = () => {
-    confetti({
-      particleCount: 5,
-      angle: 60 + Math.random() * 14,
-      spread: 55,
-      startVelocity: 40 + Math.random() * 15,
-      origin: { x: 0.02, y: 0.72 },
-      colors: PALETTE,
-      ticks: 210,
-      zIndex: 130,
-      disableForReducedMotion: true,
-    });
-    confetti({
-      particleCount: 5,
-      angle: 106 + Math.random() * 14,
-      spread: 55,
-      startVelocity: 40 + Math.random() * 15,
-      origin: { x: 0.98, y: 0.72 },
-      colors: PALETTE,
-      ticks: 210,
-      zIndex: 130,
-      disableForReducedMotion: true,
-    });
-    if (Date.now() < end) requestAnimationFrame(frame);
+  // Smooth staggered side cannons (no heavy rAF spam)
+  const shoot = (delay: number, count: number, vel: number) => {
+    window.setTimeout(() => {
+      confetti({
+        particleCount: count,
+        angle: 60,
+        spread: 56,
+        startVelocity: vel,
+        decay: 0.92,
+        ticks: 185,
+        origin: { x: 0.03, y: 0.76 },
+        colors: PALETTE,
+        zIndex: 130,
+        disableForReducedMotion: true,
+      });
+      confetti({
+        particleCount: count,
+        angle: 120,
+        spread: 56,
+        startVelocity: vel,
+        decay: 0.92,
+        ticks: 185,
+        origin: { x: 0.97, y: 0.76 },
+        colors: PALETTE,
+        zIndex: 130,
+        disableForReducedMotion: true,
+      });
+    }, delay);
   };
-  frame();
+
+  shoot(0, 42, 48);
+  shoot(220, 32, 42);
+  shoot(460, 26, 38);
 }
 
 export function launchFinaleCelebration() {
   launchPartyCannons();
-  const bursts = [
-    { delay: 250, x: 0.25, y: 0.42 },
-    { delay: 500, x: 0.75, y: 0.38 },
-    { delay: 820, x: 0.5, y: 0.32 },
-    { delay: 1180, x: 0.32, y: 0.48 },
-    { delay: 1420, x: 0.68, y: 0.44 },
+  const waves = [
+    { delay: 280, x: 0.3, y: 0.42 },
+    { delay: 560, x: 0.7, y: 0.38 },
+    { delay: 880, x: 0.5, y: 0.34 },
   ];
-
-  bursts.forEach(({ delay, x, y }) => {
+  waves.forEach(({ delay, x, y }) => {
     window.setTimeout(() => {
       confetti({
-        particleCount: 55,
-        spread: 360,
-        startVelocity: 30,
-        gravity: 0.85,
-        ticks: 220,
-        shapes: ['star', 'circle'],
+        particleCount: 44,
+        spread: 120,
+        startVelocity: 32,
+        gravity: 0.88,
+        decay: 0.92,
+        ticks: 185,
         origin: { x, y },
         colors: PALETTE,
         zIndex: 140,

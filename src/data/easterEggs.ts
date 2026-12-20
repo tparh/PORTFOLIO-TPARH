@@ -22,11 +22,11 @@ export interface EasterEggMeta {
 export const EASTER_EGGS: EasterEggMeta[] = [
   {
     id: 'ping-dot',
-    title: 'Live Status Boop',
+    title: 'Live Status Check',
     difficulty: 'Easy',
-    hint: 'A tiny pulsing green dot sits on Parth’s portrait. Give it a quick poke.',
-    cheat: 'On the Home page, click the green pulsing status dot at the corner of the photo.',
-    actionLabel: 'Boop dot',
+    hint: 'Click the availability badge sitting right above Parth’s name on Home.',
+    cheat: 'Click the "Open to SWE internships & roles" pill above the main heading.',
+    actionLabel: 'Check status',
   },
   {
     id: 'theme-flip',
@@ -56,7 +56,7 @@ export const EASTER_EGGS: EasterEggMeta[] = [
     id: 'blueprint-pulse',
     title: 'Blueprint Radar Pulse',
     difficulty: 'Playful',
-    hint: 'Every section has a little green number tag like 01, 02, 03. Double-click one!',
+    hint: 'Every section has a small numbered index badge like 01, 02. Double-click one!',
     cheat: 'Double-click any monospace section index badge (e.g., 01, 02) on any page.',
     actionLabel: 'Pulse radar',
   },
@@ -65,7 +65,7 @@ export const EASTER_EGGS: EasterEggMeta[] = [
     title: 'Signal Switchboard',
     difficulty: 'Playful',
     hint: 'Head to the Contact page and hit any reaction chip on the live heartbeat console.',
-    cheat: 'On /contact, click Wave, Ping API, or Coffee on the Live Telemetry card.',
+    cheat: 'On /contact, click Wave, Ping, or Coffee on the Live Telemetry card.',
     actionLabel: 'Go & wave',
   },
   {

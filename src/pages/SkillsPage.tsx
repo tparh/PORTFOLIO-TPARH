@@ -82,7 +82,7 @@ export function SkillsPage({
               )}
               <span
                 className="relative z-10"
-                style={{ color: active ? '#052016' : 'var(--ink-secondary)' }}
+                style={{ color: active ? 'var(--accent-ink)' : 'var(--ink-secondary)' }}
               >
                 {f.label}
               </span>

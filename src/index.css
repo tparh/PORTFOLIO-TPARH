@@ -5,77 +5,83 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
+/* Warm editorial paper & charcoal — effortless to read, calm, timeless */
 :root,
 [data-theme="light"] {
-  --bg: #f8faf8;
+  --bg: #faf9f6;
   --surface: #ffffff;
-  --surface-subtle: #f1f5f2;
-  --surface-hover: #e6eee8;
-  --ink: #0f1713;
-  --ink-secondary: #37453e;
-  --ink-muted: #607067;
-  --border: #dfe7e1;
-  --border-strong: #c6d4ca;
-  --accent: #059669;
-  --accent-strong: #047857;
-  --accent-deep: #064e3b;
-  --accent-soft: #e8f8f0;
-  --accent-border: #9be4c2;
-  --accent-glow: rgba(5, 150, 105, 0.14);
-  --amber: #b45309;
-  --amber-soft: #fffbeb;
-  --amber-border: #fde68a;
-  --shadow-card: 0 1px 2px rgba(6, 78, 59, 0.04), 0 6px 20px rgba(6, 78, 59, 0.04);
-  --shadow-card-hover: 0 4px 12px rgba(5, 150, 105, 0.09), 0 12px 28px rgba(6, 78, 59, 0.06);
-  --shadow-float: 0 18px 46px rgba(6, 40, 28, 0.14);
+  --surface-subtle: #f3f1ec;
+  --surface-hover: #eae7e0;
+  --ink: #1c1b18;
+  --ink-secondary: #43413b;
+  --ink-muted: #6f6c64;
+  --border: #e6e3dc;
+  --border-strong: #d1cdc3;
+  --accent: #272522;
+  --accent-strong: #1c1b18;
+  --accent-deep: #141311;
+  --accent-ink: #faf9f6;
+  --accent-soft: #efede7;
+  --accent-border: #d5d1c7;
+  --accent-glow: rgba(28, 27, 24, 0.035);
+  --amber: #9a5b13;
+  --amber-soft: #fbf5ea;
+  --amber-border: #e7d3b0;
+  --shadow-card: 0 1px 2px rgba(28, 27, 24, 0.035), 0 4px 14px rgba(28, 27, 24, 0.025);
+  --shadow-card-hover: 0 4px 16px rgba(28, 27, 24, 0.065), 0 1px 3px rgba(28, 27, 24, 0.05);
+  --shadow-float: 0 20px 44px rgba(28, 27, 24, 0.14);
 }
 
+/* Warm deep stone & soft ivory — zero cold blue glare, easy on the eyes */
 [data-theme="dark"] {
-  --bg: #080d0b;
-  --surface: #0f1613;
-  --surface-subtle: #151f1a;
-  --surface-hover: #1d2b24;
-  --ink: #f1f7f3;
-  --ink-secondary: #c8d8cf;
-  --ink-muted: #849a8e;
-  --border: #1e2d25;
-  --border-strong: #2d4438;
-  --accent: #34d399;
-  --accent-strong: #6ee7b7;
-  --accent-deep: #059669;
-  --accent-soft: rgba(52, 211, 153, 0.11);
-  --accent-border: rgba(52, 211, 153, 0.3);
-  --accent-glow: rgba(52, 211, 153, 0.16);
-  --amber: #fbbf24;
-  --amber-soft: rgba(251, 191, 36, 0.1);
-  --amber-border: rgba(251, 191, 36, 0.3);
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.3);
-  --shadow-card-hover: 0 0 0 1px rgba(52, 211, 153, 0.25), 0 14px 32px rgba(0, 0, 0, 0.42);
-  --shadow-float: 0 22px 54px rgba(0, 0, 0, 0.65);
+  --bg: #121210;
+  --surface: #1a1a17;
+  --surface-subtle: #22221e;
+  --surface-hover: #2b2b26;
+  --ink: #eceae4;
+  --ink-secondary: #c5c1b8;
+  --ink-muted: #908c81;
+  --border: #2c2b26;
+  --border-strong: #3d3b34;
+  --accent: #e5e1d8;
+  --accent-strong: #f5f3ee;
+  --accent-deep: #d6d1c6;
+  --accent-ink: #141412;
+  --accent-soft: rgba(229, 225, 216, 0.09);
+  --accent-border: rgba(229, 225, 216, 0.22);
+  --accent-glow: rgba(229, 225, 216, 0.035);
+  --amber: #e0b16a;
+  --amber-soft: rgba(224, 177, 106, 0.1);
+  --amber-border: rgba(224, 177, 106, 0.28);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 18px rgba(0, 0, 0, 0.22);
+  --shadow-card-hover: 0 0 0 1px rgba(229, 225, 216, 0.16), 0 10px 26px rgba(0, 0, 0, 0.36);
+  --shadow-float: 0 24px 52px rgba(0, 0, 0, 0.58);
 }
 
+/* Secret Matrix theme stays intentionally phosphor green */
 [data-theme="matrix"] {
   --bg: #030805;
-  --surface: #06110a;
-  --surface-subtle: #0b1c11;
-  --surface-hover: #122b1a;
-  --ink: #b9ffd2;
-  --ink-secondary: #7af0a7;
-  --ink-muted: #45a86c;
-  --border: #164026;
-  --border-strong: #23693e;
+  --surface: #07120b;
+  --surface-subtle: #0c1d12;
+  --surface-hover: #132c1b;
+  --ink: #c6ffd9;
+  --ink-secondary: #83f2ad;
+  --ink-muted: #49ab70;
+  --border: #184228;
+  --border-strong: #266b41;
   --accent: #39ff88;
-  --accent-strong: #7dffb0;
+  --accent-strong: #85ffb5;
   --accent-deep: #15803d;
+  --accent-ink: #03150b;
   --accent-soft: rgba(57, 255, 136, 0.12);
-  --accent-border: rgba(57, 255, 136, 0.4);
-  --accent-glow: rgba(57, 255, 136, 0.22);
+  --accent-border: rgba(57, 255, 136, 0.38);
+  --accent-glow: rgba(57, 255, 136, 0.16);
   --amber: #a3ff57;
   --amber-soft: rgba(163, 255, 87, 0.1);
   --amber-border: rgba(163, 255, 87, 0.35);
-  --shadow-card: 0 0 0 1px rgba(57, 255, 136, 0.14), 0 8px 28px rgba(0, 0, 0, 0.6);
-  --shadow-card-hover: 0 0 0 1px rgba(57, 255, 136, 0.42), 0 10px 30px rgba(0, 0, 0, 0.7);
-  --shadow-float: 0 0 36px rgba(57, 255, 136, 0.2);
+  --shadow-card: 0 0 0 1px rgba(57, 255, 136, 0.12), 0 6px 22px rgba(0, 0, 0, 0.55);
+  --shadow-card-hover: 0 0 0 1px rgba(57, 255, 136, 0.36), 0 8px 26px rgba(0, 0, 0, 0.65);
+  --shadow-float: 0 0 32px rgba(57, 255, 136, 0.18);
 }
 
 html {
@@ -91,23 +97,19 @@ body {
   background-color: var(--bg);
   color: var(--ink);
   min-height: 100vh;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: background-color 0.25s ease, color 0.25s ease;
   overflow-x: hidden;
 }
 
-/* Creative emerald dot grid + ambient aurora glow */
 .bg-dots {
-  background-image: radial-gradient(color-mix(in srgb, var(--accent) 26%, var(--border)) 1px, transparent 1px);
-  background-size: 22px 22px;
+  background-image: radial-gradient(var(--border-strong) 0.85px, transparent 0.85px);
+  background-size: 24px 24px;
 }
 
 .hero-aurora {
-  background:
-    radial-gradient(520px circle at 18% 12%, var(--accent-glow), transparent 68%),
-    radial-gradient(420px circle at 88% 8%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 70%);
+  background: radial-gradient(620px circle at 24% 8%, var(--accent-glow), transparent 68%);
 }
 
-/* Subtle CRT scanline overlay in secret matrix theme */
 [data-theme="matrix"] body::after {
   content: "";
   position: fixed;
@@ -116,19 +118,14 @@ body {
   z-index: 60;
   background: repeating-linear-gradient(
     0deg,
-    rgba(0, 0, 0, 0.12),
-    rgba(0, 0, 0, 0.12) 1px,
+    rgba(0, 0, 0, 0.1),
+    rgba(0, 0, 0, 0.1) 1px,
     transparent 1px,
     transparent 3px
   );
-  opacity: 0.42;
+  opacity: 0.36;
 }
 
-[data-theme="matrix"] * {
-  text-shadow: 0 0 8px rgba(57, 255, 136, 0.16);
-}
-
-/* Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -141,7 +138,7 @@ body {
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--accent);
+  background: var(--ink-muted);
 }
 
 :focus-visible {
@@ -150,26 +147,25 @@ body {
 }
 
 ::selection {
-  background: var(--accent-soft);
-  color: var(--accent-strong);
+  background: var(--amber-soft);
+  color: var(--ink);
 }
 
 @keyframes gentlePulse {
   0%, 100% {
     transform: scale(1);
-    opacity: 0.9;
+    opacity: 0.82;
   }
   50% {
-    transform: scale(1.2);
+    transform: scale(1.18);
     opacity: 1;
   }
 }
 
 .status-pulse {
-  animation: gentlePulse 2.2s ease-in-out infinite;
+  animation: gentlePulse 2.4s ease-in-out infinite;
 }
 
-/* Animated ECG / telemetry heartbeat stroke */
 @keyframes signalFlow {
   0% {
     stroke-dashoffset: 360;
@@ -189,7 +185,6 @@ body {
   animation: signalFlow 0.95s linear infinite;
 }
 
-/* Radar ping ring for section number easter egg */
 @keyframes radarPing {
   0% {
     transform: scale(1);
@@ -202,18 +197,17 @@ body {
 }
 
 .radar-ring {
-  animation: radarPing 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: radarPing 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Subtle emerald card hover utility */
 .card-surface {
   background-color: var(--surface);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-card);
-  transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .card-surface:hover {
-  border-color: var(--accent-border);
+  border-color: var(--border-strong);
   box-shadow: var(--shadow-card-hover);
 }

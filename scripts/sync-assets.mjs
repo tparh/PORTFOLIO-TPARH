@@ -8,9 +8,8 @@ const publicDir = path.join(rootDir, 'public');
 
 fs.mkdirSync(publicDir, { recursive: true });
 
-// Keep root-level files cleanly synced into public/ so Parth can simply drop
-// a new RESUME.pdf, Parth.jpg, or VNIT CERTIFICATE.pdf in the repo root and
-// rebuild/run dev without touching any code.
+// Sync drop-in root files into public/ whenever present in the repo root.
+// Parth.jpg & VNIT CERTIFICATE.pdf live directly in public/ so root stays clean.
 const assetMappings = [
   { candidates: ['RESUME.pdf', 'resume.pdf', 'Resume.pdf'], target: 'resume.pdf' },
   { candidates: ['Parth.jpg', 'parth.jpg', 'Parth.jpeg', 'Parth.png'], target: 'parth.jpg' },

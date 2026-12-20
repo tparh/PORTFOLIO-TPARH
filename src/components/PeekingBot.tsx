@@ -19,13 +19,34 @@ const GENERAL_QUOTES = [
   'Sleep is just garbage collection for humans.',
   'Jaeger traces > console.log debugging.',
   'Ship small, trace everything, breathe easy.',
+  'Always check the retry loop before lunch.',
+  'Cache invalidation strikes when you blink.',
+  'A good schema saves three rewrites later.',
+  'If it works first try, add one more test.',
+  'gRPC says hello faster than REST wakes up.',
+  'Redis is basically caffeinated RAM.',
+  'One atomic update beats ten optimistic prayers.',
+  'Docker compose up, problems down. Mostly.',
+  'Dead-letter queues are just bug time capsules.',
+  'Readable code is a love letter to future you.',
+  'May your deploys be boring and your latency low.',
+  'Still thinking about that one missing semicolon.',
+  'Commit early, push cleanly, stay hydrated.',
+];
+
+const MASTER_QUOTES = [
+  '10/10 found! You officially out-curiositied 99% of visitors.',
+  'All secrets unlocked — feel free to just hang out with me!',
+  'No more hints left. Want a fresh dev quote instead?',
+  'Completionist badge earned! Parth owes you virtual chai.',
+  'Seriously, 10/10? Even QA would be impressed.',
 ];
 
 const EGG_HINTS: Record<Exclude<EggId, 'peek-bot'>, string> = {
-  'ping-dot': 'Hint: Poke the tiny pulsing green dot on Parth’s photo!',
+  'ping-dot': 'Hint: Click the availability badge above Parth’s name!',
   'theme-flip': 'Hint: Flip the sun/moon theme toggle — watch PT morph!',
   'title-click': 'Hint: Tap the big "Parth Thakre" heading 3× quickly!',
-  'blueprint-pulse': 'Hint: Double-click any green section number like 01 or 02!',
+  'blueprint-pulse': 'Hint: Double-click any section number badge like 01 or 02!',
   'wave-signal': 'Hint: Visit Contact & press Wave, Ping, or Coffee!',
   'mini-terminal': 'Hint: Press Ctrl+K (or Cmd+K) for a secret shell!',
   'matrix-mode': 'Hint: Inside the Ctrl+K terminal, try typing "matrix"!',
@@ -33,14 +54,27 @@ const EGG_HINTS: Record<Exclude<EggId, 'peek-bot'>, string> = {
   'console-egg': 'Hint: Open F12 Console and run window.findSecret()!',
 };
 
+function shuffle<T>(items: T[]): T[] {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
 export function PeekingBot({ onClickBot, theme, waveTrigger, foundIds }: PeekingBotProps) {
   const [peeking, setPeeking] = useState(false);
   const [blinking, setBlinking] = useState(false);
   const [quote, setQuote] = useState<string | null>(null);
-  const [turn, setTurn] = useState(0);
   const [sleeping, setSleeping] = useState(false);
+
   const hideTimerRef = useRef<number | null>(null);
   const idleTimerRef = useRef<number | null>(null);
+  const turnRef = useRef(0);
+  const quoteDeckRef = useRef<string[]>([]);
+  const lastQuoteRef = useRef<string>('');
+  const masterShownRef = useRef(false);
 
   useEffect(() => {
     const onScroll = () => {
@@ -65,26 +99,47 @@ export function PeekingBot({ onClickBot, theme, waveTrigger, foundIds }: Peeking
     return () => window.clearInterval(id);
   }, []);
 
+  const drawFromDeck = (pool: string[]) => {
+    if (quoteDeckRef.current.length === 0) {
+      let next = shuffle(pool);
+      // Avoid repeating the immediately preceding quote across deck reshuffles
+      if (next.length > 1 && next[0] === lastQuoteRef.current) {
+        [next[0], next[next.length - 1]] = [next[next.length - 1], next[0]];
+      }
+      quoteDeckRef.current = next;
+    }
+    const picked = quoteDeckRef.current.shift()!;
+    lastQuoteRef.current = picked;
+    return picked;
+  };
+
   const pickSmartMessage = () => {
+    const turn = turnRef.current++;
     const missingHints = (Object.keys(EGG_HINTS) as Array<Exclude<EggId, 'peek-bot'>>)
       .filter((id) => !foundIds.includes(id))
       .map((id) => EGG_HINTS[id]);
 
-    // Alternate between an undiscovered secret hint and a witty dev quip!
+    // When secrets remain, alternate between undiscovered hints and fresh quotes
     if (missingHints.length > 0 && turn % 2 === 0) {
-      return missingHints[Math.floor(turn / 2) % missingHints.length];
+      const hint = missingHints[Math.floor(turn / 2) % missingHints.length];
+      lastQuoteRef.current = hint;
+      return hint;
     }
-    if (missingHints.length === 0 && turn % 3 === 0) {
-      return 'Legend! You found all 10/10 secrets! 🏆';
+
+    // After 10/10, mix the celebratory quips into the big non-repeating deck once
+    if (missingHints.length === 0 && !masterShownRef.current) {
+      masterShownRef.current = true;
+      quoteDeckRef.current = shuffle([...MASTER_QUOTES, ...GENERAL_QUOTES]);
     }
-    return GENERAL_QUOTES[turn % GENERAL_QUOTES.length];
+
+    const pool = missingHints.length === 0 ? [...MASTER_QUOTES, ...GENERAL_QUOTES] : GENERAL_QUOTES;
+    return drawFromDeck(pool);
   };
 
   const triggerSayHi = () => {
     setSleeping(false);
     setPeeking(true);
     setQuote(pickSmartMessage());
-    setTurn((t) => t + 1);
     if (hideTimerRef.current) window.clearTimeout(hideTimerRef.current);
     hideTimerRef.current = window.setTimeout(() => setQuote(null), 3800);
   };
@@ -107,13 +162,14 @@ export function PeekingBot({ onClickBot, theme, waveTrigger, foundIds }: Peeking
         {quote && (
           <motion.div
             key={quote}
-            initial={{ opacity: 0, y: 8, scale: 0.9 }}
+            initial={{ opacity: 0, y: 8, scale: 0.92 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 6, scale: 0.9 }}
-            className="mb-1.5 max-w-[235px] rounded-xl border px-3 py-2 font-mono text-[11px] font-medium leading-snug shadow-md"
+            exit={{ opacity: 0, y: 6, scale: 0.92 }}
+            transition={{ duration: 0.16, ease: 'easeOut' }}
+            className="mb-1.5 max-w-[240px] rounded-xl border px-3 py-2 font-mono text-[11px] font-medium leading-snug shadow-md"
             style={{
               backgroundColor: 'var(--surface)',
-              borderColor: 'var(--accent-border)',
+              borderColor: 'var(--border-strong)',
               color: 'var(--ink)',
             }}
           >
@@ -153,22 +209,22 @@ export function PeekingBot({ onClickBot, theme, waveTrigger, foundIds }: Peeking
             width="32"
             height="16"
             rx="6"
-            fill={theme === 'light' ? '#101b15' : '#06110b'}
+            fill={theme === 'light' ? '#1c1b18' : '#0f0f0d'}
           />
           {sleeping ? (
             <>
-              <path d="M21 29h6" stroke="var(--accent)" strokeWidth="2.2" strokeLinecap="round" />
-              <path d="M37 29h6" stroke="var(--accent)" strokeWidth="2.2" strokeLinecap="round" />
+              <path d="M21 29h6" stroke={theme === 'light' ? '#faf9f6' : 'var(--accent)'} strokeWidth="2.2" strokeLinecap="round" />
+              <path d="M37 29h6" stroke={theme === 'light' ? '#faf9f6' : 'var(--accent)'} strokeWidth="2.2" strokeLinecap="round" />
             </>
           ) : blinking ? (
             <>
-              <line x1="22" y1="29" x2="27" y2="29" stroke="var(--accent)" strokeWidth="2.5" strokeLinecap="round" />
-              <line x1="37" y1="29" x2="42" y2="29" stroke="var(--accent)" strokeWidth="2.5" strokeLinecap="round" />
+              <line x1="22" y1="29" x2="27" y2="29" stroke={theme === 'light' ? '#faf9f6' : 'var(--accent)'} strokeWidth="2.5" strokeLinecap="round" />
+              <line x1="37" y1="29" x2="42" y2="29" stroke={theme === 'light' ? '#faf9f6' : 'var(--accent)'} strokeWidth="2.5" strokeLinecap="round" />
             </>
           ) : (
             <>
-              <circle cx="24.5" cy="29" r="3.2" fill="var(--accent)" />
-              <circle cx="39.5" cy="29" r="3.2" fill="var(--accent)" />
+              <circle cx="24.5" cy="29" r="3.2" fill={theme === 'light' ? '#faf9f6' : 'var(--accent)'} />
+              <circle cx="39.5" cy="29" r="3.2" fill={theme === 'light' ? '#faf9f6' : 'var(--accent)'} />
               <circle cx="25.5" cy="28" r="1" fill="#ffffff" />
               <circle cx="40.5" cy="28" r="1" fill="#ffffff" />
             </>

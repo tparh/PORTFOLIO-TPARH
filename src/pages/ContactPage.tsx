@@ -66,7 +66,7 @@ export function ContactPage({
       setLastSignal('WAVE RECEIVED · Hey there! Thanks for stopping by 👋');
     } else if (kind === 'ping') {
       const ms = Math.floor(7 + Math.random() * 14);
-      setLastSignal(`200 OK · heartbeat ACK from Nagpur in ${ms}ms`);
+      setLastSignal(`200 OK · heartbeat ACK in ${ms}ms`);
     } else {
       setLastSignal('FUEL +1 · Brewing virtual espresso for the next commit ☕');
     }
@@ -278,7 +278,7 @@ export function ContactPage({
                 style={{
                   backgroundColor: 'var(--accent)',
                   borderColor: 'var(--accent)',
-                  color: '#052016',
+                  color: 'var(--accent-ink)',
                 }}
               >
                 <Mail className="h-3.5 w-3.5" />

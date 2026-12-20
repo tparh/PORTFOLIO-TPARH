@@ -4,7 +4,8 @@ A multi-route portfolio built with **React**, **TypeScript**, **React Router**, 
 
 ## Routes
 
-- **`/` (Home):** Hero, About + DSA / LeetCode highlight (`750+` solved, `1680` rating), Featured Projects (**OrderPulse** flagship with interactive architecture & lifecycle diagrams, **Thali Trail**, **AI Research Assistant**), and quick navigation cards.
+- **`/` (Home):** Compact Hero (clean portrait + status badge + links), About + DSA/LeetCode card (`750+` solved, `1680` rating), **OrderPulse** flagship microservices showcase, and quick jump links.
+- **`/projects`:** All 3 projects (**OrderPulse** with interactive architecture & lifecycle diagrams, **Thali Trail**, **AI Research Assistant**) with expandable System Blueprints.
 - **`/experience`:** VNIT Nagpur — V. R. Jamdar Siemens Center of Excellence Industrial Automation 4.0 internship (`3D_VRJSCOE_1230`), IoT telemetry workflow visual, and core engineering focus areas.
 - **`/skills`:** Interactive, domain-filterable skill matrix (`Systems & Backend`, `AI & RAG`, `Data & Infra`, `Languages & UI`).
 - **`/education`:** Dedicated academic timeline (GHRCE B.Tech IT `8.56/10` & Government Polytechnic Nagpur Diploma E&TC `85.85%`).
@@ -12,7 +13,7 @@ A multi-route portfolio built with **React**, **TypeScript**, **React Router**, 
 
 ## 10 Hidden Easter Eggs
 
-1. Live Status Boop (green dot on portrait)
+1. Live Status Check (availability badge above name)
 2. Monogram Morph (theme toggle)
 3. Secret Alias Cycle (tap name 3× quickly)
 4. The Peeking Bot (gives smart hints & dev quips!)
