@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root,
+[data-theme="light"] {
+  --bg: #f8faf8;
+  --surface: #ffffff;
+  --surface-subtle: #f1f5f2;
+  --surface-hover: #e6eee8;
+  --ink: #0f1713;
+  --ink-secondary: #37453e;
+  --ink-muted: #607067;
+  --border: #dfe7e1;
+  --border-strong: #c6d4ca;
+  --accent: #059669;
+  --accent-strong: #047857;
+  --accent-deep: #064e3b;
+  --accent-soft: #e8f8f0;
+  --accent-border: #9be4c2;
+  --accent-glow: rgba(5, 150, 105, 0.14);
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --amber-border: #fde68a;
+  --shadow-card: 0 1px 2px rgba(6, 78, 59, 0.04), 0 6px 20px rgba(6, 78, 59, 0.04);
+  --shadow-card-hover: 0 4px 12px rgba(5, 150, 105, 0.09), 0 12px 28px rgba(6, 78, 59, 0.06);
+  --shadow-float: 0 18px 46px rgba(6, 40, 28, 0.14);
+}
+
+[data-theme="dark"] {
+  --bg: #080d0b;
+  --surface: #0f1613;
+  --surface-subtle: #151f1a;
+  --surface-hover: #1d2b24;
+  --ink: #f1f7f3;
+  --ink-secondary: #c8d8cf;
+  --ink-muted: #849a8e;
+  --border: #1e2d25;
+  --border-strong: #2d4438;
+  --accent: #34d399;
+  --accent-strong: #6ee7b7;
+  --accent-deep: #059669;
+  --accent-soft: rgba(52, 211, 153, 0.11);
+  --accent-border: rgba(52, 211, 153, 0.3);
+  --accent-glow: rgba(52, 211, 153, 0.16);
+  --amber: #fbbf24;
+  --amber-soft: rgba(251, 191, 36, 0.1);
+  --amber-border: rgba(251, 191, 36, 0.3);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.3);
+  --shadow-card-hover: 0 0 0 1px rgba(52, 211, 153, 0.25), 0 14px 32px rgba(0, 0, 0, 0.42);
+  --shadow-float: 0 22px 54px rgba(0, 0, 0, 0.65);
+}
+
+[data-theme="matrix"] {
+  --bg: #030805;
+  --surface: #06110a;
+  --surface-subtle: #0b1c11;
+  --surface-hover: #122b1a;
+  --ink: #b9ffd2;
+  --ink-secondary: #7af0a7;
+  --ink-muted: #45a86c;
+  --border: #164026;
+  --border-strong: #23693e;
+  --accent: #39ff88;
+  --accent-strong: #7dffb0;
+  --accent-deep: #15803d;
+  --accent-soft: rgba(57, 255, 136, 0.12);
+  --accent-border: rgba(57, 255, 136, 0.4);
+  --accent-glow: rgba(57, 255, 136, 0.22);
+  --amber: #a3ff57;
+  --amber-soft: rgba(163, 255, 87, 0.1);
+  --amber-border: rgba(163, 255, 87, 0.35);
+  --shadow-card: 0 0 0 1px rgba(57, 255, 136, 0.14), 0 8px 28px rgba(0, 0, 0, 0.6);
+  --shadow-card-hover: 0 0 0 1px rgba(57, 255, 136, 0.42), 0 10px 30px rgba(0, 0, 0, 0.7);
+  --shadow-float: 0 0 36px rgba(57, 255, 136, 0.2);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+
+/* Creative emerald dot grid + ambient aurora glow */
+.bg-dots {
+  background-image: radial-gradient(color-mix(in srgb, var(--accent) 26%, var(--border)) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.hero-aurora {
+  background:
+    radial-gradient(520px circle at 18% 12%, var(--accent-glow), transparent 68%),
+    radial-gradient(420px circle at 88% 8%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 70%);
+}
+
+/* Subtle CRT scanline overlay in secret matrix theme */
+[data-theme="matrix"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.12),
+    rgba(0, 0, 0, 0.12) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  opacity: 0.42;
+}
+
+[data-theme="matrix"] * {
+  text-shadow: 0 0 8px rgba(57, 255, 136, 0.16);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+@keyframes gentlePulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+.status-pulse {
+  animation: gentlePulse 2.2s ease-in-out infinite;
+}
+
+/* Animated ECG / telemetry heartbeat stroke */
+@keyframes signalFlow {
+  0% {
+    stroke-dashoffset: 360;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.signal-line {
+  stroke-dasharray: 120 240;
+  animation: signalFlow 3.2s linear infinite;
+}
+
+.signal-line-fast {
+  stroke-dasharray: 140 220;
+  animation: signalFlow 0.95s linear infinite;
+}
+
+/* Radar ping ring for section number easter egg */
+@keyframes radarPing {
+  0% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+.radar-ring {
+  animation: radarPing 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Subtle emerald card hover utility */
+.card-surface {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+}
+
+.card-surface:hover {
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-card-hover);
+}
