@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import { NavLink, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Moon, Sun, Terminal, Sparkles, Cpu } from 'lucide-react';
@@ -10,6 +11,7 @@ interface NavbarProps {
   onToggleTheme: () => void;
   onOpenTerminal: () => void;
   onOpenGuide: () => void;
+  onLogoCombo: () => void;
   foundCount: number;
   totalEggs: number;
   logoMorphed: boolean;
@@ -29,11 +31,27 @@ export function Navbar({
   onToggleTheme,
   onOpenTerminal,
   onOpenGuide,
+  onLogoCombo,
   foundCount,
   totalEggs,
   logoMorphed,
 }: NavbarProps) {
   const allFound = foundCount >= totalEggs;
+  const logoTapsRef = useRef(0);
+  const logoTimerRef = useRef<number | null>(null);
+
+  const handleLogoClick = () => {
+    logoTapsRef.current += 1;
+    if (logoTimerRef.current) window.clearTimeout(logoTimerRef.current);
+    if (logoTapsRef.current >= 3) {
+      logoTapsRef.current = 0;
+      onLogoCombo();
+    } else {
+      logoTimerRef.current = window.setTimeout(() => {
+        logoTapsRef.current = 0;
+      }, 650);
+    }
+  };
 
   return (
     <header
@@ -46,8 +64,10 @@ export function Navbar({
       <div className="mx-auto flex h-14 max-w-4xl items-center justify-between gap-3 px-5 sm:px-6">
         <Link
           to="/"
+          onClick={handleLogoClick}
           className="group flex shrink-0 items-center gap-2.5 text-sm font-semibold tracking-tight"
           aria-label="Parth Thakre home"
+          title="Tap PT 3× quickly!"
         >
           <motion.span
             animate={{ rotate: logoMorphed ? 360 : 0 }}

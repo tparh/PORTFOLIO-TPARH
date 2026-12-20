@@ -1,11 +1,13 @@
 export type EggId =
   | 'ping-dot'
-  | 'theme-flip'
   | 'title-click'
   | 'peek-bot'
-  | 'blueprint-pulse'
-  | 'wave-signal'
+  | 'logo-combo'
+  | 'footer-glyph'
   | 'mini-terminal'
+  | 'sudo-hire'
+  | 'coffee-brew'
+  | 'barrel-roll'
   | 'matrix-mode'
   | 'party-code'
   | 'console-egg';
@@ -29,44 +31,36 @@ export const EASTER_EGGS: EasterEggMeta[] = [
     actionLabel: 'Check status',
   },
   {
-    id: 'theme-flip',
-    title: 'Monogram Morph',
-    difficulty: 'Easy',
-    hint: 'Flip between Light and Dark mode and watch the PT monogram transform.',
-    cheat: 'Click the sun/moon icon in the top navigation bar.',
-    actionLabel: 'Flip theme',
-  },
-  {
     id: 'title-click',
     title: 'Secret Alias Cycle',
     difficulty: 'Easy',
-    hint: 'Try tapping the big "Parth Thakre" name on the Home page 3 times quickly.',
+    hint: 'Tap the big "Parth Thakre" name on the Home page 3 times quickly.',
     cheat: 'Click the main H1 name heading 3× rapidly to cycle playful engineer titles.',
     actionLabel: 'Cycle alias',
   },
   {
     id: 'peek-bot',
     title: 'The Peeking Bot',
-    difficulty: 'Playful',
+    difficulty: 'Easy',
     hint: 'Someone tiny lives in the bottom-right corner and whispers hints when clicked.',
     cheat: 'Click the peeking robot clinging to the bottom-right edge of the screen.',
     actionLabel: 'Say hi',
   },
   {
-    id: 'blueprint-pulse',
-    title: 'Blueprint Radar Pulse',
-    difficulty: 'Playful',
-    hint: 'Every section has a small numbered index badge like 01, 02. Double-click one!',
-    cheat: 'Double-click any monospace section index badge (e.g., 01, 02) on any page.',
-    actionLabel: 'Pulse radar',
+    id: 'logo-combo',
+    title: 'Logo Combo',
+    difficulty: 'Easy',
+    hint: 'Tap the PT monogram in the top-left corner 3 times fast.',
+    cheat: 'Click the PT header logo 3× rapidly to trigger a combo spin & burst.',
+    actionLabel: 'Spin logo',
   },
   {
-    id: 'wave-signal',
-    title: 'Signal Switchboard',
+    id: 'footer-glyph',
+    title: 'Sneaky Footer Glyph',
     difficulty: 'Playful',
-    hint: 'Head to the Contact page and hit any reaction chip on the live heartbeat console.',
-    cheat: 'On /contact, click Wave, Ping, or Coffee on the Live Telemetry card.',
-    actionLabel: 'Go & wave',
+    hint: 'Look closely at the very bottom copyright line — one tiny symbol doesn’t belong.',
+    cheat: 'Click the small subtle π symbol at the end of the footer copyright text.',
+    actionLabel: 'Click glyph',
   },
   {
     id: 'mini-terminal',
@@ -77,10 +71,34 @@ export const EASTER_EGGS: EasterEggMeta[] = [
     actionLabel: 'Open shell',
   },
   {
+    id: 'sudo-hire',
+    title: 'Root Access',
+    difficulty: 'Playful',
+    hint: 'Open the Ctrl+K shell and politely ask with elevated privileges to hire Parth.',
+    cheat: 'Open the terminal (Ctrl+K) and run: sudo hire',
+    actionLabel: 'Grant sudo',
+  },
+  {
+    id: 'coffee-brew',
+    title: 'Midnight Brew',
+    difficulty: 'Playful',
+    hint: 'Developers run on a certain dark beverage. Try typing its name anywhere!',
+    cheat: 'Type "coffee" outside input fields (or inside the secret terminal).',
+    actionLabel: 'Brew coffee',
+  },
+  {
+    id: 'barrel-roll',
+    title: 'Do a Barrel Roll',
+    difficulty: 'Hidden',
+    hint: 'Classic web trick: try typing a 4-letter acrobatic word anywhere on the page.',
+    cheat: 'Type "flip" outside inputs (or run "flip" inside the secret terminal).',
+    actionLabel: 'Barrel roll',
+  },
+  {
     id: 'matrix-mode',
     title: 'Phosphor Override',
     difficulty: 'Hidden',
-    hint: 'Inside the secret terminal, type the name of a famous green-code sci-fi film.',
+    hint: 'Inside the secret terminal, enter the name of a famous green-code sci-fi film.',
     cheat: 'Open the terminal (Ctrl+K) and enter: matrix',
     actionLabel: 'Toggle Matrix',
   },

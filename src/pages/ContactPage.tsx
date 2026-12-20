@@ -16,9 +16,8 @@ import {
   Activity,
 } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
-import { popConfetti, launchUnlockSpark } from '../utils/confetti';
+import { popConfetti, launchMicroPop } from '../utils/confetti';
 import { SectionHeading } from '../components/SectionHeading';
-import type { EggId } from '../data/easterEggs';
 
 function getNagpurTime() {
   try {
@@ -34,11 +33,7 @@ function getNagpurTime() {
   }
 }
 
-export function ContactPage({
-  onUnlockEgg,
-}: {
-  onUnlockEgg: (id: EggId) => void;
-}) {
+export function ContactPage() {
   const [copied, setCopied] = useState(false);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -59,8 +54,7 @@ export function ContactPage({
   const triggerSignal = (kind: 'wave' | 'ping' | 'coffee') => {
     setSignalBusy(true);
     setWaveCount((c) => c + 1);
-    onUnlockEgg('wave-signal');
-    launchUnlockSpark({ x: 0.5, y: 0.34 });
+    launchMicroPop({ x: 0.5, y: 0.34 });
 
     if (kind === 'wave') {
       setLastSignal('WAVE RECEIVED · Hey there! Thanks for stopping by 👋');
@@ -130,7 +124,6 @@ export function ContactPage({
         index="01"
         title="Reach Out"
         subtitle="Direct email & quick signal"
-        onUnlockEgg={onUnlockEgg}
       />
 
       <div className="card-surface overflow-hidden rounded-2xl p-5 sm:p-6">

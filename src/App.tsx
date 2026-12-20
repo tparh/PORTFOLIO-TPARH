@@ -23,13 +23,17 @@ import { SecretsGuideModal } from './components/SecretsGuideModal';
 import { EASTER_EGGS, type EggId } from './data/easterEggs';
 import { PROFILE, type ProjectItem } from './data/portfolio';
 import {
-  launchUnlockSpark,
+  launchMicroPop,
+  launchCoffeeSparkles,
+  launchGoldShower,
+  launchMatrixPulse,
+  launchTechBurst,
   launchPartyCannons,
   launchFinaleCelebration,
 } from './utils/confetti';
 
 const STORAGE_THEME = 'pt-theme';
-const STORAGE_EGGS = 'pt-found-eggs-v2';
+const STORAGE_EGGS = 'pt-found-eggs-v3';
 const KONAMI = [
   'ArrowUp',
   'ArrowUp',
@@ -93,13 +97,13 @@ function PortfolioShell() {
   const [guideOpen, setGuideOpen] = useState(false);
   const [botWaveTrigger, setBotWaveTrigger] = useState(0);
   const [aliasPulseTrigger, setAliasPulseTrigger] = useState(0);
+  const [rolling, setRolling] = useState(false);
   const [toast, setToast] = useState<ToastState | null>(null);
 
   const toastTimerRef = useRef<number | null>(null);
   const konamiIdxRef = useRef(0);
-  const typedPartyRef = useRef('');
+  const typedBufferRef = useRef('');
 
-  // Scroll to top when navigating between routes
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, [location.pathname]);
@@ -135,7 +139,7 @@ function PortfolioShell() {
   }, []);
 
   const unlockEgg = useCallback(
-    (id: EggId) => {
+    (id: EggId, options?: { skipDefaultPop?: boolean; customSubtitle?: string }) => {
       const meta = EASTER_EGGS.find((e) => e.id === id);
       if (!meta) return;
 
@@ -150,10 +154,12 @@ function PortfolioShell() {
             true
           );
         } else {
-          launchUnlockSpark({ x: 0.5, y: 0.86 });
+          if (!options?.skipDefaultPop) {
+            launchMicroPop({ x: 0.5, y: 0.86 });
+          }
           showToast(
             `Secret ${next.length}/${EASTER_EGGS.length} · ${meta.title}`,
-            'Nice find! Click the peeking bot if you want another hint.'
+            options?.customSubtitle ?? 'Nice find! Click the peeking bot if you want another hint.'
           );
         }
         return next;
@@ -162,6 +168,7 @@ function PortfolioShell() {
     [showToast]
   );
 
+  // Theme toggle is now a smooth natural animation (no longer an easter egg)
   const toggleTheme = useCallback(() => {
     setLogoMorphed((v) => !v);
     setTheme((current) => {
@@ -170,8 +177,17 @@ function PortfolioShell() {
       setLastNormalTheme(next);
       return next;
     });
-    unlockEgg('theme-flip');
-  }, [lastNormalTheme, unlockEgg]);
+  }, [lastNormalTheme]);
+
+  // Logo 3x click combo easter egg
+  const handleLogoCombo = useCallback(() => {
+    setLogoMorphed((v) => !v);
+    launchMicroPop({ x: 0.14, y: 0.08 });
+    unlockEgg('logo-combo', {
+      skipDefaultPop: true,
+      customSubtitle: 'PT engine revved up!',
+    });
+  }, [unlockEgg]);
 
   const toggleMatrix = useCallback(() => {
     setTheme((current) => {
@@ -179,12 +195,47 @@ function PortfolioShell() {
       setLastNormalTheme(current);
       return 'matrix';
     });
-    unlockEgg('matrix-mode');
+    launchMatrixPulse();
+    unlockEgg('matrix-mode', {
+      skipDefaultPop: true,
+      customSubtitle: 'Phosphor CRT override active.',
+    });
   }, [lastNormalTheme, unlockEgg]);
 
   const triggerParty = useCallback(() => {
     launchPartyCannons();
-    unlockEgg('party-code');
+    unlockEgg('party-code', {
+      skipDefaultPop: true,
+      customSubtitle: 'Party cannons deployed!',
+    });
+  }, [unlockEgg]);
+
+  const triggerCoffee = useCallback(() => {
+    launchCoffeeSparkles({ x: 0.5, y: 0.78 });
+    unlockEgg('coffee-brew', {
+      skipDefaultPop: true,
+      customSubtitle: '☕ Fresh espresso compiled · +20 focus!',
+    });
+  }, [unlockEgg]);
+
+  const triggerSudoHire = useCallback(() => {
+    launchGoldShower();
+    unlockEgg('sudo-hire', {
+      skipDefaultPop: true,
+      customSubtitle: 'ACCESS GRANTED · Root privileges unlocked!',
+    });
+  }, [unlockEgg]);
+
+  const triggerFlip = useCallback(() => {
+    setRolling(false);
+    window.requestAnimationFrame(() => {
+      setRolling(true);
+      window.setTimeout(() => setRolling(false), 900);
+    });
+    unlockEgg('barrel-roll', {
+      skipDefaultPop: true,
+      customSubtitle: 'Weeee — smooth 360° barrel roll!',
+    });
   }, [unlockEgg]);
 
   // Console Whisper Easter Egg
@@ -198,8 +249,11 @@ function PortfolioShell() {
       'color:#6f6c64;font-family:monospace;'
     );
     window.findSecret = () => {
-      unlockEgg('console-egg');
-      launchPartyCannons();
+      launchTechBurst();
+      unlockEgg('console-egg', {
+        skipDefaultPop: true,
+        customSubtitle: 'Classic DevTools explorer!',
+      });
       return '🎉 200 OK — Console secret unlocked! Check the top-right counter.';
     };
     return () => {
@@ -207,14 +261,14 @@ function PortfolioShell() {
     };
   }, [unlockEgg]);
 
-  // Global keyboard shortcuts
+  // Global keyboard shortcuts: Ctrl/Cmd+K, Konami, "party", "coffee", "flip"
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setTerminalOpen((open) => {
           const next = !open;
-          if (next) unlockEgg('mini-terminal');
+          if (next) unlockEgg('mini-terminal', { skipDefaultPop: true });
           return next;
         });
         return;
@@ -239,17 +293,23 @@ function PortfolioShell() {
       }
 
       if (e.key.length === 1 && /[a-z]/i.test(e.key)) {
-        typedPartyRef.current = (typedPartyRef.current + e.key.toLowerCase()).slice(-5);
-        if (typedPartyRef.current === 'party') {
-          typedPartyRef.current = '';
+        typedBufferRef.current = (typedBufferRef.current + e.key.toLowerCase()).slice(-8);
+        if (typedBufferRef.current.endsWith('party')) {
+          typedBufferRef.current = '';
           triggerParty();
+        } else if (typedBufferRef.current.endsWith('coffee')) {
+          typedBufferRef.current = '';
+          triggerCoffee();
+        } else if (typedBufferRef.current.endsWith('flip')) {
+          typedBufferRef.current = '';
+          triggerFlip();
         }
       }
     };
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [triggerParty, unlockEgg]);
+  }, [triggerParty, triggerCoffee, triggerFlip, unlockEgg]);
 
   const handleTriggerFromGuide = (id: EggId) => {
     switch (id) {
@@ -257,9 +317,6 @@ function PortfolioShell() {
         setGuideOpen(false);
         navigate('/');
         unlockEgg('ping-dot');
-        break;
-      case 'theme-flip':
-        toggleTheme();
         break;
       case 'title-click':
         setGuideOpen(false);
@@ -272,18 +329,32 @@ function PortfolioShell() {
         setBotWaveTrigger((n) => n + 1);
         unlockEgg('peek-bot');
         break;
-      case 'blueprint-pulse':
-        unlockEgg('blueprint-pulse');
+      case 'logo-combo':
+        handleLogoCombo();
         break;
-      case 'wave-signal':
+      case 'footer-glyph':
         setGuideOpen(false);
-        navigate('/contact');
-        unlockEgg('wave-signal');
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        launchMicroPop({ x: 0.72, y: 0.92 });
+        unlockEgg('footer-glyph', {
+          skipDefaultPop: true,
+          customSubtitle: 'Sharp eyes — spotted the sneaky π glyph!',
+        });
         break;
       case 'mini-terminal':
         setGuideOpen(false);
         setTerminalOpen(true);
-        unlockEgg('mini-terminal');
+        unlockEgg('mini-terminal', { skipDefaultPop: true });
+        break;
+      case 'sudo-hire':
+        triggerSudoHire();
+        break;
+      case 'coffee-brew':
+        triggerCoffee();
+        break;
+      case 'barrel-roll':
+        setGuideOpen(false);
+        window.setTimeout(() => triggerFlip(), 140);
         break;
       case 'matrix-mode':
         toggleMatrix();
@@ -295,7 +366,8 @@ function PortfolioShell() {
         if (typeof window.findSecret === 'function') {
           console.log(window.findSecret());
         } else {
-          unlockEgg('console-egg');
+          launchTechBurst();
+          unlockEgg('console-egg', { skipDefaultPop: true });
         }
         break;
     }
@@ -309,7 +381,6 @@ function PortfolioShell() {
 
   return (
     <div className="relative min-h-screen">
-      {/* Layered Emerald Aurora + Subtle Dot Texture */}
       <div className="hero-aurora pointer-events-none absolute inset-x-0 top-0 h-[440px]" />
       <div
         className="bg-dots pointer-events-none absolute inset-x-0 top-0 h-80 opacity-45"
@@ -324,15 +395,16 @@ function PortfolioShell() {
         onToggleTheme={toggleTheme}
         onOpenTerminal={() => {
           setTerminalOpen(true);
-          unlockEgg('mini-terminal');
+          unlockEgg('mini-terminal', { skipDefaultPop: true });
         }}
         onOpenGuide={() => setGuideOpen(true)}
+        onLogoCombo={handleLogoCombo}
         foundCount={foundIds.length}
         totalEggs={EASTER_EGGS.length}
         logoMorphed={logoMorphed}
       />
 
-      <main className="relative mx-auto max-w-4xl px-5 sm:px-6">
+      <main className={`relative mx-auto max-w-4xl px-5 sm:px-6 ${rolling ? 'barrel-roll-active' : ''}`}>
         <AnimatePresence>
           {theme === 'matrix' && (
             <motion.div
@@ -358,7 +430,6 @@ function PortfolioShell() {
           )}
         </AnimatePresence>
 
-        {/* Animated Multi-Route Content */}
         <AnimatePresence mode="wait">
           <motion.div
             key={location.pathname}
@@ -404,14 +475,13 @@ function PortfolioShell() {
               />
               <Route
                 path="/contact"
-                element={<ContactPage onUnlockEgg={unlockEgg} />}
+                element={<ContactPage />}
               />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </motion.div>
         </AnimatePresence>
 
-        {/* Footer with Secrets Callout */}
         <footer className="mt-6 border-t py-10" style={{ borderColor: 'var(--border)' }}>
           <div
             className="mb-6 flex flex-col items-start justify-between gap-4 rounded-2xl border p-5 sm:flex-row sm:items-center"
@@ -452,7 +522,24 @@ function PortfolioShell() {
           </div>
 
           <div className="flex flex-col items-center justify-between gap-2 text-xs text-[var(--ink-muted)] sm:flex-row">
-            <p>© {new Date().getFullYear()} {PROFILE.name}. Built with React, TypeScript &amp; Tailwind CSS.</p>
+            <p>
+              © {new Date().getFullYear()} {PROFILE.name}. Built with React, TypeScript &amp; Tailwind CSS.{' '}
+              <button
+                type="button"
+                onClick={() => {
+                  launchMicroPop({ x: 0.38, y: 0.92 });
+                  unlockEgg('footer-glyph', {
+                    skipDefaultPop: true,
+                    customSubtitle: 'Sharp eyes — spotted the sneaky π glyph!',
+                  });
+                }}
+                aria-label="Sneaky footer glyph"
+                title="π"
+                className="ml-0.5 inline-block font-mono text-[11px] opacity-35 transition-all hover:scale-125 hover:opacity-100 hover:text-[var(--amber)] cursor-pointer"
+              >
+                π
+              </button>
+            </p>
             <p className="font-mono text-[11px]">
               Press <kbd className="rounded border px-1.5 py-0.5 text-[10px]" style={{ borderColor: 'var(--border-strong)' }}>Ctrl+K</kbd> for shell · type <span style={{ color: 'var(--accent-strong)' }}>party</span>
             </p>
@@ -460,12 +547,11 @@ function PortfolioShell() {
         </footer>
       </main>
 
-      {/* Beloved Peeking Bot with Smart Hints & More Quotes */}
       <PeekingBot
         theme={theme}
         waveTrigger={botWaveTrigger}
         foundIds={foundIds}
-        onClickBot={() => unlockEgg('peek-bot')}
+        onClickBot={() => unlockEgg('peek-bot', { skipDefaultPop: true })}
       />
 
       <ProjectModal
@@ -479,6 +565,9 @@ function PortfolioShell() {
         onUnlockEgg={unlockEgg}
         onToggleMatrix={toggleMatrix}
         onTriggerParty={triggerParty}
+        onTriggerCoffee={triggerCoffee}
+        onTriggerFlip={triggerFlip}
+        onTriggerSudoHire={triggerSudoHire}
         onOpenGuide={() => setGuideOpen(true)}
         foundCount={foundIds.length}
         totalEggs={EASTER_EGGS.length}

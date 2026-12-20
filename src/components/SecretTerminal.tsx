@@ -10,6 +10,9 @@ interface SecretTerminalProps {
   onUnlockEgg: (id: EggId) => void;
   onToggleMatrix: () => void;
   onTriggerParty: () => void;
+  onTriggerCoffee: () => void;
+  onTriggerFlip: () => void;
+  onTriggerSudoHire: () => void;
   onOpenGuide: () => void;
   foundCount: number;
   totalEggs: number;
@@ -20,7 +23,7 @@ interface TermLine {
   text: string;
 }
 
-const QUICK_CMDS = ['help', 'whoami', 'projects', 'matrix', 'party', 'secrets'];
+const QUICK_CMDS = ['help', 'whoami', 'sudo hire', 'coffee', 'flip', 'matrix', 'party'];
 
 export function SecretTerminal({
   open,
@@ -28,6 +31,9 @@ export function SecretTerminal({
   onUnlockEgg,
   onToggleMatrix,
   onTriggerParty,
+  onTriggerCoffee,
+  onTriggerFlip,
+  onTriggerSudoHire,
   onOpenGuide,
   foundCount,
   totalEggs,
@@ -75,7 +81,7 @@ export function SecretTerminal({
         push([
           {
             type: 'out',
-            text: 'Commands: whoami · projects · skills · matrix · party · secrets · hire · clear · exit',
+            text: 'Commands: whoami · projects · skills · sudo hire · coffee · flip · matrix · party · secrets · clear · exit',
           },
         ]);
         break;
@@ -100,6 +106,24 @@ export function SecretTerminal({
             text: 'Core: C++, TypeScript, Node.js, gRPC, Kafka, PostgreSQL, Redis, Docker, FastAPI, ChromaDB, LangChain, OpenTelemetry, Jaeger.',
           },
         ]);
+        break;
+      case 'sudo hire':
+      case 'sudo':
+        onTriggerSudoHire();
+        push([
+          { type: 'accent', text: 'ACCESS GRANTED · Root privilege unlocked!' },
+          { type: 'out', text: `Ready to build great systems. Reach out: ${PROFILE.email}` },
+        ]);
+        break;
+      case 'coffee':
+        onTriggerCoffee();
+        push([{ type: 'accent', text: '☕ Fresh espresso compiled · +20 focus!' }]);
+        break;
+      case 'flip':
+      case 'barrel':
+      case 'roll':
+        onTriggerFlip();
+        push([{ type: 'accent', text: '🌀 Initiating 360° barrel roll...' }]);
         break;
       case 'matrix':
         onToggleMatrix();

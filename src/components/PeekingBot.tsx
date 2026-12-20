@@ -35,20 +35,22 @@ const GENERAL_QUOTES = [
 ];
 
 const MASTER_QUOTES = [
-  '10/10 found! You officially out-curiositied 99% of visitors.',
+  '12/12 found! You officially out-curiositied 99% of visitors.',
   'All secrets unlocked — feel free to just hang out with me!',
   'No more hints left. Want a fresh dev quote instead?',
   'Completionist badge earned! Parth owes you virtual chai.',
-  'Seriously, 10/10? Even QA would be impressed.',
+  'Seriously, 12/12? Even QA would be impressed.',
 ];
 
 const EGG_HINTS: Record<Exclude<EggId, 'peek-bot'>, string> = {
   'ping-dot': 'Hint: Click the availability badge above Parth’s name!',
-  'theme-flip': 'Hint: Flip the sun/moon theme toggle — watch PT morph!',
   'title-click': 'Hint: Tap the big "Parth Thakre" heading 3× quickly!',
-  'blueprint-pulse': 'Hint: Double-click any section number badge like 01 or 02!',
-  'wave-signal': 'Hint: Visit Contact & press Wave, Ping, or Coffee!',
+  'logo-combo': 'Hint: Tap the PT monogram in the header 3× quickly!',
+  'footer-glyph': 'Hint: Check the bottom copyright line for a sneaky π symbol!',
   'mini-terminal': 'Hint: Press Ctrl+K (or Cmd+K) for a secret shell!',
+  'sudo-hire': 'Hint: Try running "sudo hire" inside the Ctrl+K terminal!',
+  'coffee-brew': 'Hint: Try typing "coffee" anywhere outside an input!',
+  'barrel-roll': 'Hint: Try typing "flip" anywhere on the page!',
   'matrix-mode': 'Hint: Inside the Ctrl+K terminal, try typing "matrix"!',
   'party-code': 'Hint: Try typing "party" anywhere outside a form!',
   'console-egg': 'Hint: Open F12 Console and run window.findSecret()!',
@@ -126,7 +128,7 @@ export function PeekingBot({ onClickBot, theme, waveTrigger, foundIds }: Peeking
       return hint;
     }
 
-    // After 10/10, mix the celebratory quips into the big non-repeating deck once
+    // After 12/12, mix the celebratory quips into the big non-repeating deck once
     if (missingHints.length === 0 && !masterShownRef.current) {
       masterShownRef.current = true;
       quoteDeckRef.current = shuffle([...MASTER_QUOTES, ...GENERAL_QUOTES]);
