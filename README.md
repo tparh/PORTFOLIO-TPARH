@@ -11,19 +11,21 @@ A multi-route portfolio built with **React**, **TypeScript**, **React Router**, 
 - **`/education`:** Dedicated academic timeline (GHRCE B.Tech IT `8.56/10` & Government Polytechnic Nagpur Diploma E&TC `85.85%`).
 - **`/contact`:** Live telemetry & reaction console (`Wave`, `Ping`, `Coffee`), one-click copy email with confetti, direct `mailto:`, and quick message form.
 
-## 12 Hidden Easter Eggs
+## 12 Unique Hidden Easter Eggs
 
-1. **Live Status Check** — Click the availability badge above Parth's name
-2. **Secret Alias Cycle** — Tap "Parth Thakre" 3× quickly
-3. **The Peeking Bot** — Click the peeking robot (smart hints + 27 non-repeating quotes!)
-4. **Logo Combo** — Tap the `PT` header monogram 3× quickly
-5. **Sneaky Footer Glyph** — Find and click the tiny `π` in the footer copyright line
-6. **Secret Shell** — Press `Ctrl+K` / `Cmd+K` (or click `>_` in the header)
-7. **Root Access** — Run `sudo hire` inside the secret shell
-8. **Midnight Brew** — Type `coffee` anywhere (or in the shell)
-9. **Do a Barrel Roll** — Type `flip` anywhere (or in the shell)
-10. **Phosphor Override** — Type `matrix` inside the secret shell
-11. **Party-Pop Cheat Code** — Type `party` anywhere (or Konami code)
+Every secret uses a **completely distinct** browser or UI mechanic:
+
+1. **Live Status Check** — Single-click the availability badge above Parth's name
+2. **Secret Alias Cycle** — Triple-click the "Parth Thakre" heading
+3. **The Peeking Bot** — Click the corner mascot (smart hints + 27 non-repeating quotes!)
+4. **Copycat Catch** — Highlight/select text anywhere on the page
+5. **Sneaky Footer Glyph** — Spot & click the tiny `π` in the footer copyright line
+6. **Hover-Hold Barrel Roll** — Hover & hold the `PT` logo for 1s for a 360° spin
+7. **Secret Shell** — Press `Ctrl+K` / `Cmd+K` (or click `>_` in the header)
+8. **Phosphor Override** — Run `matrix` inside the secret shell
+9. **Party-Pop Cheat Code** — Enter the Konami code or type `party`
+10. **Miss You Already** — Switch browser tab & come right back
+11. **404 Voyager** — Visit any missing hash route (e.g., `#/lost`)
 12. **DevTools Whisper** — Open Console and run `window.findSecret()`
 
 ## Assets

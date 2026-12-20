@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useState, useRef } from 'react';
 import { NavLink, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Moon, Sun, Terminal, Sparkles, Cpu } from 'lucide-react';
@@ -11,7 +11,7 @@ interface NavbarProps {
   onToggleTheme: () => void;
   onOpenTerminal: () => void;
   onOpenGuide: () => void;
-  onLogoCombo: () => void;
+  onLogoHoldCharge: () => void;
   foundCount: number;
   totalEggs: number;
   logoMorphed: boolean;
@@ -31,25 +31,29 @@ export function Navbar({
   onToggleTheme,
   onOpenTerminal,
   onOpenGuide,
-  onLogoCombo,
+  onLogoHoldCharge,
   foundCount,
   totalEggs,
   logoMorphed,
 }: NavbarProps) {
   const allFound = foundCount >= totalEggs;
-  const logoTapsRef = useRef(0);
-  const logoTimerRef = useRef<number | null>(null);
+  const [charging, setCharging] = useState(false);
+  const holdTimerRef = useRef<number | null>(null);
 
-  const handleLogoClick = () => {
-    logoTapsRef.current += 1;
-    if (logoTimerRef.current) window.clearTimeout(logoTimerRef.current);
-    if (logoTapsRef.current >= 3) {
-      logoTapsRef.current = 0;
-      onLogoCombo();
-    } else {
-      logoTimerRef.current = window.setTimeout(() => {
-        logoTapsRef.current = 0;
-      }, 650);
+  const startHold = () => {
+    setCharging(true);
+    if (holdTimerRef.current) window.clearTimeout(holdTimerRef.current);
+    holdTimerRef.current = window.setTimeout(() => {
+      setCharging(false);
+      onLogoHoldCharge();
+    }, 1000);
+  };
+
+  const cancelHold = () => {
+    setCharging(false);
+    if (holdTimerRef.current) {
+      window.clearTimeout(holdTimerRef.current);
+      holdTimerRef.current = null;
     }
   };
 
@@ -64,19 +68,23 @@ export function Navbar({
       <div className="mx-auto flex h-14 max-w-4xl items-center justify-between gap-3 px-5 sm:px-6">
         <Link
           to="/"
-          onClick={handleLogoClick}
+          onMouseEnter={startHold}
+          onMouseLeave={cancelHold}
           className="group flex shrink-0 items-center gap-2.5 text-sm font-semibold tracking-tight"
           aria-label="Parth Thakre home"
-          title="Tap PT 3× quickly!"
+          title="Hold cursor here for 1s..."
         >
           <motion.span
-            animate={{ rotate: logoMorphed ? 360 : 0 }}
-            transition={{ type: 'spring', stiffness: 260, damping: 20 }}
+            animate={{
+              rotate: logoMorphed ? 360 : 0,
+              scale: charging ? 1.12 : 1,
+            }}
+            transition={{ type: 'spring', stiffness: 260, damping: 18 }}
             className="relative flex h-8 w-8 items-center justify-center rounded-lg border font-mono text-xs font-bold transition-colors"
             style={{
-              backgroundColor: theme === 'light' ? 'var(--surface)' : 'var(--accent-soft)',
-              borderColor: theme === 'light' ? 'var(--border-strong)' : 'var(--accent-border)',
-              color: theme === 'light' ? 'var(--ink)' : 'var(--accent)',
+              backgroundColor: charging ? 'var(--amber-soft)' : theme === 'light' ? 'var(--surface)' : 'var(--accent-soft)',
+              borderColor: charging ? 'var(--amber)' : theme === 'light' ? 'var(--border-strong)' : 'var(--accent-border)',
+              color: charging ? 'var(--amber)' : theme === 'light' ? 'var(--ink)' : 'var(--accent)',
             }}
           >
             <AnimatePresence mode="wait" initial={false}>

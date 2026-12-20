@@ -2,15 +2,15 @@ export type EggId =
   | 'ping-dot'
   | 'title-click'
   | 'peek-bot'
-  | 'logo-combo'
+  | 'logo-hold'
   | 'footer-glyph'
   | 'mini-terminal'
-  | 'sudo-hire'
-  | 'coffee-brew'
-  | 'barrel-roll'
   | 'matrix-mode'
   | 'party-code'
-  | 'console-egg';
+  | 'console-egg'
+  | 'text-highlight'
+  | 'tab-wanderer'
+  | 'lost-packet';
 
 export interface EasterEggMeta {
   id: EggId;
@@ -26,7 +26,7 @@ export const EASTER_EGGS: EasterEggMeta[] = [
     id: 'ping-dot',
     title: 'Live Status Check',
     difficulty: 'Easy',
-    hint: 'Click the availability badge sitting right above Parth’s name on Home.',
+    hint: 'Single-click the availability badge right above Parth’s name on Home.',
     cheat: 'Click the "Open to SWE internships & roles" pill above the main heading.',
     actionLabel: 'Check status',
   },
@@ -34,8 +34,8 @@ export const EASTER_EGGS: EasterEggMeta[] = [
     id: 'title-click',
     title: 'Secret Alias Cycle',
     difficulty: 'Easy',
-    hint: 'Tap the big "Parth Thakre" name on the Home page 3 times quickly.',
-    cheat: 'Click the main H1 name heading 3× rapidly to cycle playful engineer titles.',
+    hint: 'Tap the big "Parth Thakre" heading 3 times quickly.',
+    cheat: 'Triple-click the main H1 name heading on Home to cycle engineer aliases.',
     actionLabel: 'Cycle alias',
   },
   {
@@ -47,59 +47,43 @@ export const EASTER_EGGS: EasterEggMeta[] = [
     actionLabel: 'Say hi',
   },
   {
-    id: 'logo-combo',
-    title: 'Logo Combo',
+    id: 'text-highlight',
+    title: 'Copycat Catch',
     difficulty: 'Easy',
-    hint: 'Tap the PT monogram in the top-left corner 3 times fast.',
-    cheat: 'Click the PT header logo 3× rapidly to trigger a combo spin & burst.',
-    actionLabel: 'Spin logo',
+    hint: 'Try highlighting any sentence on the page with your cursor — someone notices!',
+    cheat: 'Select/highlight at least 8 characters of text anywhere on the site.',
+    actionLabel: 'Trigger catch',
   },
   {
     id: 'footer-glyph',
     title: 'Sneaky Footer Glyph',
     difficulty: 'Playful',
-    hint: 'Look closely at the very bottom copyright line — one tiny symbol doesn’t belong.',
-    cheat: 'Click the small subtle π symbol at the end of the footer copyright text.',
-    actionLabel: 'Click glyph',
+    hint: 'Look closely at the copyright line at the very bottom — one tiny symbol hides there.',
+    cheat: 'Click the subtle π symbol tucked at the end of the footer copyright text.',
+    actionLabel: 'Spot glyph',
+  },
+  {
+    id: 'logo-hold',
+    title: 'Hover-Hold Barrel Roll',
+    difficulty: 'Playful',
+    hint: 'Rest your cursor on the PT logo in the top-left corner and keep it there for 1 second.',
+    cheat: 'Hover over the PT header monogram for 1 second to charge a 360° barrel roll.',
+    actionLabel: 'Barrel roll',
   },
   {
     id: 'mini-terminal',
     title: 'Secret Shell',
     difficulty: 'Playful',
     hint: 'Every backend dev leaves a shell open. Try pressing Ctrl+K (or Cmd+K).',
-    cheat: 'Press Ctrl+K / Cmd+K or click the >_ terminal icon in the top bar.',
+    cheat: 'Press Ctrl+K / Cmd+K or click the >_ terminal button in the top bar.',
     actionLabel: 'Open shell',
-  },
-  {
-    id: 'sudo-hire',
-    title: 'Root Access',
-    difficulty: 'Playful',
-    hint: 'Open the Ctrl+K shell and politely ask with elevated privileges to hire Parth.',
-    cheat: 'Open the terminal (Ctrl+K) and run: sudo hire',
-    actionLabel: 'Grant sudo',
-  },
-  {
-    id: 'coffee-brew',
-    title: 'Midnight Brew',
-    difficulty: 'Playful',
-    hint: 'Developers run on a certain dark beverage. Try typing its name anywhere!',
-    cheat: 'Type "coffee" outside input fields (or inside the secret terminal).',
-    actionLabel: 'Brew coffee',
-  },
-  {
-    id: 'barrel-roll',
-    title: 'Do a Barrel Roll',
-    difficulty: 'Hidden',
-    hint: 'Classic web trick: try typing a 4-letter acrobatic word anywhere on the page.',
-    cheat: 'Type "flip" outside inputs (or run "flip" inside the secret terminal).',
-    actionLabel: 'Barrel roll',
   },
   {
     id: 'matrix-mode',
     title: 'Phosphor Override',
     difficulty: 'Hidden',
     hint: 'Inside the secret terminal, enter the name of a famous green-code sci-fi film.',
-    cheat: 'Open the terminal (Ctrl+K) and enter: matrix',
+    cheat: 'Open the Ctrl+K shell and run: matrix',
     actionLabel: 'Toggle Matrix',
   },
   {
@@ -107,8 +91,24 @@ export const EASTER_EGGS: EasterEggMeta[] = [
     title: 'Party-Pop Cheat Code',
     difficulty: 'Hidden',
     hint: 'Gamers know ↑↑↓↓←→←→BA. Shortcut: just type "party" anywhere on the page.',
-    cheat: 'Type "party" outside inputs or enter the Konami code on your keyboard.',
-    actionLabel: 'Fire confetti',
+    cheat: 'Enter the Konami code or type "party" outside input fields.',
+    actionLabel: 'Fire cannons',
+  },
+  {
+    id: 'tab-wanderer',
+    title: 'Miss You Already',
+    difficulty: 'Hidden',
+    hint: 'Leave this browser tab for a second, watch the tab title, then come right back.',
+    cheat: 'Switch to another tab (or minimize Chrome) and return to this portfolio tab.',
+    actionLabel: 'Welcome back',
+  },
+  {
+    id: 'lost-packet',
+    title: '404 Voyager',
+    difficulty: 'Hidden',
+    hint: 'Try visiting a page that does not exist (like adding #/oops to the URL).',
+    cheat: 'Navigate to #/lost (or any unknown hash route) to meet the 404 Lost Packet.',
+    actionLabel: 'Visit 404',
   },
   {
     id: 'console-egg',

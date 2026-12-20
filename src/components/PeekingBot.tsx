@@ -6,6 +6,7 @@ interface PeekingBotProps {
   onClickBot: () => void;
   theme: 'light' | 'dark' | 'matrix';
   waveTrigger: number;
+  customQuote?: { id: number; text: string } | null;
   foundIds: EggId[];
 }
 
@@ -45,14 +46,14 @@ const MASTER_QUOTES = [
 const EGG_HINTS: Record<Exclude<EggId, 'peek-bot'>, string> = {
   'ping-dot': 'Hint: Click the availability badge above Parth’s name!',
   'title-click': 'Hint: Tap the big "Parth Thakre" heading 3× quickly!',
-  'logo-combo': 'Hint: Tap the PT monogram in the header 3× quickly!',
+  'text-highlight': 'Hint: Highlight a sentence on the page with your mouse!',
+  'logo-hold': 'Hint: Hover & hold your cursor on the PT logo for 1s!',
   'footer-glyph': 'Hint: Check the bottom copyright line for a sneaky π symbol!',
   'mini-terminal': 'Hint: Press Ctrl+K (or Cmd+K) for a secret shell!',
-  'sudo-hire': 'Hint: Try running "sudo hire" inside the Ctrl+K terminal!',
-  'coffee-brew': 'Hint: Try typing "coffee" anywhere outside an input!',
-  'barrel-roll': 'Hint: Try typing "flip" anywhere on the page!',
   'matrix-mode': 'Hint: Inside the Ctrl+K terminal, try typing "matrix"!',
-  'party-code': 'Hint: Try typing "party" anywhere outside a form!',
+  'party-code': 'Hint: Enter the Konami code or type "party"!',
+  'tab-wanderer': 'Hint: Switch to another browser tab and come right back!',
+  'lost-packet': 'Hint: Try visiting #/lost in the browser address bar!',
   'console-egg': 'Hint: Open F12 Console and run window.findSecret()!',
 };
 
@@ -65,7 +66,7 @@ function shuffle<T>(items: T[]): T[] {
   return copy;
 }
 
-export function PeekingBot({ onClickBot, theme, waveTrigger, foundIds }: PeekingBotProps) {
+export function PeekingBot({ onClickBot, theme, waveTrigger, customQuote, foundIds }: PeekingBotProps) {
   const [peeking, setPeeking] = useState(false);
   const [blinking, setBlinking] = useState(false);
   const [quote, setQuote] = useState<string | null>(null);
@@ -152,6 +153,15 @@ export function PeekingBot({ onClickBot, theme, waveTrigger, foundIds }: Peeking
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [waveTrigger]);
+
+  useEffect(() => {
+    if (!customQuote) return;
+    setSleeping(false);
+    setPeeking(true);
+    setQuote(customQuote.text);
+    if (hideTimerRef.current) window.clearTimeout(hideTimerRef.current);
+    hideTimerRef.current = window.setTimeout(() => setQuote(null), 3200);
+  }, [customQuote]);
 
   const handleClick = () => {
     triggerSayHi();
