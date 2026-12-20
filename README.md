@@ -26,8 +26,11 @@ A multi-route portfolio built with **React**, **TypeScript**, **React Router**, 
 
 ## Assets
 
-- `public/parth.jpg` and `public/vnit-certificate.pdf` live directly in `public/`.
-- To update your resume later, replace **`RESUME.pdf`** in the repo root and run `npm run dev` or `npm run build` — `scripts/sync-assets.mjs` syncs it automatically to `public/resume.pdf`.
+- All static assets live cleanly in `public/`:
+  - `public/parth.jpg`
+  - `public/resume.pdf` (replace directly here to update your live resume on Vercel)
+  - `public/vnit-certificate.pdf`
+  - `public/projects/` (OrderPulse architecture & lifecycle diagrams)
 
 ## Local Commands
 

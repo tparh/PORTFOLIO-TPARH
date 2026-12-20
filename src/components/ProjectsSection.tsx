@@ -73,12 +73,12 @@ export function ProjectsSection({
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   <div className="min-w-0">
                     <div className="mb-1 flex flex-wrap items-center gap-2">
-                      <span className="font-mono text-[11px] font-semibold" style={{ color: 'var(--accent)' }}>
+                      <span className="font-mono text-xs font-semibold" style={{ color: 'var(--accent)' }}>
                         0{index + 1}
                       </span>
                       {project.badge && (
                         <span
-                          className="rounded-full border px-2 py-0.5 font-mono text-[10px] font-semibold"
+                          className="rounded-full border px-2.5 py-0.5 font-mono text-xs font-semibold"
                           style={{
                             backgroundColor: 'var(--accent-soft)',
                             borderColor: 'var(--accent-border)',
@@ -88,15 +88,15 @@ export function ProjectsSection({
                           {project.badge}
                         </span>
                       )}
-                      <span className="font-mono text-[11px] text-[var(--ink-muted)]">
+                      <span className="font-mono text-xs text-[var(--ink-muted)]">
                         {project.architectureType} · {project.year}
                       </span>
                     </div>
 
-                    <h3 className="text-lg font-extrabold tracking-tight text-[var(--ink)]">
+                    <h3 className="text-xl font-extrabold tracking-tight text-[var(--ink)] sm:text-2xl">
                       {project.name}
                     </h3>
-                    <p className="mt-0.5 text-[13.5px] font-medium text-[var(--ink-secondary)]">
+                    <p className="mt-0.5 text-[15px] font-medium text-[var(--ink-secondary)]">
                       {project.tagline}
                     </p>
                   </div>
@@ -106,7 +106,7 @@ export function ProjectsSection({
                       <button
                         type="button"
                         onClick={() => onOpenDiagram(project)}
-                        className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-opacity hover:opacity-90 cursor-pointer"
+                        className="inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-sm font-semibold transition-opacity hover:opacity-90 cursor-pointer"
                         style={{
                           backgroundColor: 'var(--accent)',
                           borderColor: 'var(--accent)',
@@ -121,7 +121,7 @@ export function ProjectsSection({
                       href={project.githubUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium text-[var(--ink)] transition-colors hover:border-[var(--accent-border)] hover:bg-[var(--surface-subtle)]"
+                      className="inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-sm font-medium text-[var(--ink)] transition-colors hover:border-[var(--accent-border)] hover:bg-[var(--surface-subtle)]"
                       style={{
                         borderColor: 'var(--border-strong)',
                         backgroundColor: 'var(--surface)',
@@ -133,24 +133,24 @@ export function ProjectsSection({
                   </div>
                 </div>
 
-                <p className="mt-2.5 text-xs font-medium text-[var(--ink-muted)]">
+                <p className="mt-3 text-sm font-medium text-[var(--ink-muted)]">
                   {project.summary}
                 </p>
 
-                <div className="mt-3 grid grid-cols-3 gap-2">
+                <div className="mt-3.5 grid grid-cols-3 gap-2.5">
                   {project.metrics.map((m) => (
                     <div
                       key={m.label}
-                      className="rounded-lg border px-2.5 py-1.5"
+                      className="rounded-lg border px-3 py-2"
                       style={{
                         backgroundColor: 'var(--surface-subtle)',
                         borderColor: 'var(--border)',
                       }}
                     >
-                      <div className="font-mono text-[9.5px] uppercase tracking-wider text-[var(--ink-muted)]">
+                      <div className="font-mono text-xs uppercase tracking-wider text-[var(--ink-muted)]">
                         {m.label}
                       </div>
-                      <div className="mt-0.5 font-mono text-xs font-bold text-[var(--ink)]">
+                      <div className="mt-0.5 font-mono text-sm font-bold text-[var(--ink)]">
                         {m.value}
                       </div>
                     </div>
@@ -171,7 +171,7 @@ export function ProjectsSection({
                         className="max-h-44 w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.015]"
                       />
                       <div
-                        className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-mono text-[10px] font-semibold text-white"
+                        className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-md px-3 py-1.5 font-mono text-xs font-semibold text-white"
                         style={{ backgroundColor: 'rgba(15, 23, 42, 0.85)' }}
                       >
                         <Layers className="h-3 w-3" />
@@ -181,11 +181,11 @@ export function ProjectsSection({
                   </button>
                 )}
 
-                <ul className="mt-3.5 space-y-1.5 text-[13px] leading-snug text-[var(--ink-secondary)]">
+                <ul className="mt-4 space-y-2 text-[14.5px] leading-relaxed text-[var(--ink-secondary)]">
                   {project.highlights.map((item, i) => (
-                    <li key={i} className="flex items-start gap-2">
+                    <li key={i} className="flex items-start gap-2.5">
                       <CheckCircle2
-                        className="mt-0.5 h-3.5 w-3.5 shrink-0"
+                        className="mt-1 h-4 w-4 shrink-0"
                         style={{ color: 'var(--accent)' }}
                       />
                       <span>{item}</span>
@@ -193,11 +193,11 @@ export function ProjectsSection({
                   ))}
                 </ul>
 
-                <div className="mt-3.5 flex flex-wrap gap-1.5">
+                <div className="mt-4 flex flex-wrap gap-1.5">
                   {project.tech.map((t) => (
                     <span
                       key={t}
-                      className="rounded-md border px-2 py-0.5 font-mono text-[11px] transition-colors hover:border-[var(--accent-border)]"
+                      className="rounded-md border px-2.5 py-1 font-mono text-xs transition-colors hover:border-[var(--accent-border)]"
                       style={{
                         backgroundColor: 'var(--surface-subtle)',
                         borderColor: 'var(--border)',
@@ -214,7 +214,7 @@ export function ProjectsSection({
                   <button
                     type="button"
                     onClick={() => toggleExpand(project.id)}
-                    className="inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 font-mono text-[11px] font-semibold transition-colors hover:border-[var(--accent)] cursor-pointer"
+                    className="inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 font-mono text-xs font-semibold transition-colors hover:border-[var(--accent)] cursor-pointer"
                     style={{
                       backgroundColor: isOpen ? 'var(--accent-soft)' : 'var(--surface-subtle)',
                       borderColor: isOpen ? 'var(--accent-border)' : 'var(--border)',
@@ -244,32 +244,32 @@ export function ProjectsSection({
                         }}
                       >
                         <div className="mb-2.5 flex items-center justify-between gap-2 border-b pb-2" style={{ borderColor: 'var(--border)' }}>
-                          <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-wider" style={{ color: 'var(--accent-strong)' }}>
+                          <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--accent-strong)' }}>
                             <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: 'var(--accent)' }} />
                             {project.name} · Engineering Blueprint
                           </span>
-                          <span className="font-mono text-[10px] text-[var(--ink-muted)]">
+                          <span className="font-mono text-xs text-[var(--ink-muted)]">
                             {project.specs.length} subsystems
                           </span>
                         </div>
 
-                        <dl className="grid gap-2 sm:grid-cols-2">
+                        <dl className="grid gap-2.5 sm:grid-cols-2">
                           {project.specs.map((spec) => (
                             <div
                               key={spec.label}
-                              className="rounded-lg border px-3 py-2"
+                              className="rounded-lg border px-3.5 py-2.5"
                               style={{
                                 backgroundColor: 'var(--surface)',
                                 borderColor: 'var(--border)',
                               }}
                             >
                               <div className="flex items-center justify-between gap-2">
-                                <dt className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--ink)]">
+                                <dt className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--ink)]">
                                   {spec.label}
                                 </dt>
                                 {spec.badge && (
                                   <span
-                                    className="rounded px-1.5 py-0.5 font-mono text-[9px] font-semibold"
+                                    className="rounded px-2 py-0.5 font-mono text-xs font-semibold"
                                     style={{
                                       backgroundColor: 'var(--accent-soft)',
                                       color: 'var(--accent-strong)',
@@ -279,7 +279,7 @@ export function ProjectsSection({
                                   </span>
                                 )}
                               </div>
-                              <dd className="mt-1 font-mono text-[11px] leading-relaxed text-[var(--ink-secondary)]">
+                              <dd className="mt-1 font-mono text-[13px] leading-relaxed text-[var(--ink-secondary)]">
                                 {spec.value}
                               </dd>
                             </div>
@@ -300,7 +300,7 @@ export function ProjectsSection({
         <div className="mt-4 flex justify-end">
           <Link
             to="/projects"
-            className="group inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]"
+            className="group inline-flex items-center gap-1.5 rounded-lg border px-4 py-2.5 text-sm font-semibold transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]"
             style={{
               backgroundColor: 'var(--surface)',
               borderColor: 'var(--border-strong)',

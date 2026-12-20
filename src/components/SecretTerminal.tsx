@@ -217,7 +217,7 @@ export function SecretTerminal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: 8 }}
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="flex w-full max-w-xl flex-col overflow-hidden rounded-2xl border font-mono text-xs will-change-transform"
+            className="flex w-full max-w-xl flex-col overflow-hidden rounded-2xl border font-mono text-sm will-change-transform"
             style={{
               backgroundColor: '#0e1117',
               borderColor: '#262d3b',
@@ -235,7 +235,7 @@ export function SecretTerminal({
                 <span className="h-2.5 w-2.5 rounded-full bg-rose-400/85" />
                 <span className="h-2.5 w-2.5 rounded-full bg-amber-400/85" />
                 <span className="h-2.5 w-2.5 rounded-full bg-stone-300/80" />
-                <span className="ml-2 inline-flex items-center gap-1.5 text-[11px] text-stone-300">
+                <span className="ml-2 inline-flex items-center gap-1.5 text-xs text-stone-300">
                   <Terminal className="h-3 w-3 text-amber-300" />
                   {mode === 'snake' ? 'parth@portfolio ~ snake' : 'parth@portfolio ~ bash'}
                 </span>
@@ -269,7 +269,7 @@ export function SecretTerminal({
                       key={c}
                       type="button"
                       onClick={() => runCommand(c)}
-                      className="rounded border px-2 py-0.5 text-[10.5px] transition-colors hover:bg-white/10 cursor-pointer"
+                      className="rounded border px-2.5 py-1 text-xs transition-colors hover:bg-white/10 cursor-pointer"
                       style={{
                         borderColor: c === 'snake' ? '#9a5b13' : '#3a3832',
                         color: c === 'snake' ? '#fcd34d' : '#e7e5e0',
@@ -315,7 +315,7 @@ export function SecretTerminal({
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
                     placeholder='type "help", "snake", "matrix", "party"...'
-                    className="flex-1 bg-transparent text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none"
+                    className="flex-1 bg-transparent text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none"
                     autoComplete="off"
                     spellCheck={false}
                   />

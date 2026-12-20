@@ -157,7 +157,7 @@ export function TerminalSnake({
   return (
     <div className="flex flex-col gap-3 p-4">
       {/* HUD */}
-      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex items-center gap-3">
           <button
             type="button"
@@ -224,13 +224,13 @@ export function TerminalSnake({
             style={{ backgroundColor: 'rgba(9, 11, 15, 0.84)' }}
           >
             <p className="text-sm font-bold text-amber-300">GAME OVER</p>
-            <p className="text-[11px] text-stone-300">
+            <p className="text-xs text-stone-300">
               Score: {score} · Best: {Math.max(highScore, score)}
             </p>
             <button
               type="button"
               onClick={resetGame}
-              className="mt-1 rounded-md border px-3 py-1 text-[11px] font-semibold text-stone-950 bg-amber-300 border-amber-300 hover:bg-amber-200 cursor-pointer"
+              className="mt-1 rounded-md border px-3.5 py-1.5 text-xs font-semibold text-stone-950 bg-amber-300 border-amber-300 hover:bg-amber-200 cursor-pointer"
             >
               Play Again (Space / R)
             </button>
@@ -240,7 +240,7 @@ export function TerminalSnake({
 
       {/* Controls helper + compact touch D-pad */}
       <div className="flex flex-col items-center gap-2">
-        <p className="text-[10.5px] text-stone-400">
+        <p className="text-xs text-stone-400">
           Use <span className="text-stone-200">Arrow Keys</span> or{' '}
           <span className="text-stone-200">WASD</span> to steer
         </p>

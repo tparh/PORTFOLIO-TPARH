@@ -32,20 +32,20 @@ export function NotFoundPage({
         <Compass className="h-7 w-7" style={{ color: 'var(--amber)' }} />
       </div>
 
-      <p className="font-mono text-xs font-semibold uppercase tracking-widest" style={{ color: 'var(--amber)' }}>
+      <p className="font-mono text-sm font-semibold uppercase tracking-widest" style={{ color: 'var(--amber)' }}>
         404 · Packet Lost in Transit
       </p>
       <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-[var(--ink)] sm:text-4xl">
         No route matched this URL
       </h1>
-      <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[var(--ink-secondary)]">
+      <p className="mx-auto mt-3 max-w-md text-[15px] leading-relaxed text-[var(--ink-secondary)]">
         Either this link took a wrong turn at the API gateway, or you’re intentionally hunting secrets. Good news — you just unlocked one!
       </p>
 
       <div className="mt-7 flex flex-wrap items-center justify-center gap-2.5">
         <Link
           to="/"
-          className="inline-flex items-center gap-1.5 rounded-lg border px-4 py-2 text-xs font-semibold transition-opacity hover:opacity-90"
+          className="inline-flex items-center gap-1.5 rounded-lg border px-4 py-2.5 text-sm font-semibold transition-opacity hover:opacity-90"
           style={{
             backgroundColor: 'var(--accent)',
             borderColor: 'var(--accent)',
@@ -59,7 +59,7 @@ export function NotFoundPage({
         <button
           type="button"
           onClick={onOpenTerminal}
-          className="inline-flex items-center gap-1.5 rounded-lg border px-4 py-2 text-xs font-medium text-[var(--ink)] transition-colors hover:bg-[var(--surface-subtle)] cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-lg border px-4 py-2.5 text-sm font-medium text-[var(--ink)] transition-colors hover:bg-[var(--surface-subtle)] cursor-pointer"
           style={{
             backgroundColor: 'var(--surface)',
             borderColor: 'var(--border-strong)',

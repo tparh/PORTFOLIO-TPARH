@@ -57,10 +57,10 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               style={{ borderColor: 'var(--border)' }}
             >
               <div>
-                <h3 className="text-sm font-bold text-[var(--ink)]">
+                <h3 className="text-base font-bold text-[var(--ink)]">
                   {project.name} — Architecture Diagrams
                 </h3>
-                <p className="font-mono text-[11px] text-[var(--ink-muted)]">
+                <p className="font-mono text-xs text-[var(--ink-muted)]">
                   {project.architectureType}
                 </p>
               </div>
@@ -121,7 +121,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             </div>
 
             <div
-              className="border-t px-5 py-3 text-xs text-[var(--ink-secondary)]"
+              className="border-t px-5 py-3.5 text-sm text-[var(--ink-secondary)]"
               style={{ borderColor: 'var(--border)' }}
             >
               {current.caption}

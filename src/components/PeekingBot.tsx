@@ -206,7 +206,7 @@ export function PeekingBot({ onClickBot, theme, waveTrigger, customQuote, foundI
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 6, scale: 0.92 }}
             transition={{ duration: 0.16, ease: 'easeOut' }}
-            className="mb-1.5 max-w-[240px] rounded-xl border px-3 py-2 font-mono text-[11px] font-medium leading-snug shadow-md"
+            className="mb-1.5 max-w-[265px] rounded-xl border px-3.5 py-2 font-mono text-xs font-medium leading-snug shadow-md"
             style={{
               backgroundColor: 'var(--surface)',
               borderColor: 'var(--border-strong)',
@@ -275,7 +275,7 @@ export function PeekingBot({ onClickBot, theme, waveTrigger, customQuote, foundI
         </svg>
 
         {sleeping && (
-          <span className="pointer-events-none absolute -top-2 right-0 font-mono text-[10px] font-bold text-[var(--ink-muted)] animate-pulse">
+          <span className="pointer-events-none absolute -top-2 right-0 font-mono text-xs font-bold text-[var(--ink-muted)] animate-pulse">
             zZ
           </span>
         )}

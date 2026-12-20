@@ -17,7 +17,7 @@ export function SectionHeading({
     >
       <div className="flex items-center gap-2.5">
         <span
-          className="inline-flex h-6 min-w-[28px] items-center justify-center rounded-md border px-1.5 font-mono text-[11px] font-semibold select-none"
+          className="inline-flex h-7 min-w-[32px] items-center justify-center rounded-md border px-2 font-mono text-xs font-semibold select-none"
           style={{
             backgroundColor: 'var(--accent-soft)',
             borderColor: 'var(--accent-border)',
@@ -26,12 +26,12 @@ export function SectionHeading({
         >
           {index}
         </span>
-        <h2 className="text-lg font-bold tracking-tight text-[var(--ink)] sm:text-xl">
+        <h2 className="text-xl font-bold tracking-tight text-[var(--ink)] sm:text-2xl">
           {title}
         </h2>
       </div>
       {subtitle && (
-        <span className="hidden sm:inline font-mono text-[11px] text-[var(--ink-muted)]">
+        <span className="hidden sm:inline font-mono text-xs text-[var(--ink-muted)]">
           {subtitle}
         </span>
       )}

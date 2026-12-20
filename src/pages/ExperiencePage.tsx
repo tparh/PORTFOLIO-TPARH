@@ -29,7 +29,7 @@ export function ExperiencePage({
     <div className="py-10 sm:py-12">
       <div className="mb-8">
         <span
-          className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium"
+          className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-xs font-medium"
           style={{
             backgroundColor: 'var(--accent-soft)',
             borderColor: 'var(--accent-border)',
@@ -38,10 +38,10 @@ export function ExperiencePage({
         >
           Industrial Experience &amp; Engineering Focus
         </span>
-        <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-[var(--ink)]">
+        <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-[var(--ink)] sm:text-4xl">
           Experience
         </h1>
-        <p className="mt-1.5 max-w-xl text-sm text-[var(--ink-secondary)]">
+        <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-[var(--ink-secondary)]">
           Hands-on industrial IoT &amp; telemetry engineering combined with backend system design focus areas.
         </p>
       </div>
@@ -71,17 +71,17 @@ export function ExperiencePage({
               <div className="p-5 sm:p-6">
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                   <div>
-                    <h2 className="text-lg font-bold text-[var(--ink)]">{item.role}</h2>
-                    <p className="mt-0.5 text-sm font-semibold" style={{ color: 'var(--accent-strong)' }}>
+                    <h2 className="text-xl font-bold text-[var(--ink)]">{item.role}</h2>
+                    <p className="mt-0.5 text-[15px] font-semibold" style={{ color: 'var(--accent-strong)' }}>
                       {item.organization}
                     </p>
-                    <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
+                    <p className="mt-1 text-sm text-[var(--ink-muted)]">
                       {item.subline} · {item.location}
                     </p>
                   </div>
                   <div className="shrink-0 sm:text-right">
                     <span
-                      className="inline-block rounded-md border px-2.5 py-1 font-mono text-[11px] font-medium"
+                      className="inline-block rounded-md border px-3 py-1 font-mono text-xs font-medium"
                       style={{
                         backgroundColor: 'var(--surface-subtle)',
                         borderColor: 'var(--border)',
@@ -90,7 +90,7 @@ export function ExperiencePage({
                     >
                       {item.period}
                     </span>
-                    <p className="mt-1 font-mono text-[11px] text-[var(--ink-muted)]">
+                    <p className="mt-1 font-mono text-xs text-[var(--ink-muted)]">
                       {item.duration}
                     </p>
                   </div>
@@ -98,7 +98,7 @@ export function ExperiencePage({
 
                 {/* Compact Visual IoT Telemetry Flow Strip */}
                 <div
-                  className="mt-5 flex flex-wrap items-center justify-center gap-2 rounded-xl border px-4 py-3 font-mono text-[11px]"
+                  className="mt-5 flex flex-wrap items-center justify-center gap-2.5 rounded-xl border px-4 py-3.5 font-mono text-xs"
                   style={{
                     backgroundColor: 'var(--surface-subtle)',
                     borderColor: 'var(--border)',
@@ -120,7 +120,7 @@ export function ExperiencePage({
                   </span>
                 </div>
 
-                <ul className="mt-5 space-y-2 text-[13.5px] leading-relaxed text-[var(--ink-secondary)]">
+                <ul className="mt-5 space-y-2.5 text-[15px] leading-relaxed text-[var(--ink-secondary)]">
                   {item.bullets.map((bullet, idx) => (
                     <li key={idx} className="flex items-start gap-2.5">
                       <span
@@ -140,7 +140,7 @@ export function ExperiencePage({
                     {item.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-md border px-2 py-0.5 font-mono text-[11px]"
+                        className="rounded-md border px-2.5 py-1 font-mono text-xs"
                         style={{
                           backgroundColor: 'var(--surface-subtle)',
                           borderColor: 'var(--border)',
@@ -157,7 +157,7 @@ export function ExperiencePage({
                       href={item.certificateUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-opacity hover:opacity-90"
+                      className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-3.5 py-2 text-sm font-semibold transition-opacity hover:opacity-90"
                       style={{
                         borderColor: 'var(--accent)',
                         backgroundColor: 'var(--accent)',
@@ -172,7 +172,7 @@ export function ExperiencePage({
                 </div>
 
                 {item.certificateId && (
-                  <p className="mt-2 font-mono text-[10.5px] text-[var(--ink-muted)]">
+                  <p className="mt-2 font-mono text-xs text-[var(--ink-muted)]">
                     Credential ID: {item.certificateId}
                   </p>
                 )}
@@ -207,7 +207,7 @@ export function ExperiencePage({
                     <Icon className="h-4 w-4" />
                   </div>
                   <span
-                    className="rounded-md px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider"
+                    className="rounded-md px-2 py-0.5 font-mono text-xs font-semibold tracking-wider"
                     style={{
                       backgroundColor: 'var(--surface-subtle)',
                       color: 'var(--ink-muted)',
@@ -216,8 +216,8 @@ export function ExperiencePage({
                     {area.tag}
                   </span>
                 </div>
-                <h3 className="text-sm font-bold text-[var(--ink)]">{area.title}</h3>
-                <p className="mt-1 text-xs leading-relaxed text-[var(--ink-muted)]">
+                <h3 className="text-[15px] font-bold text-[var(--ink)]">{area.title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-muted)]">
                   {area.description}
                 </p>
               </div>

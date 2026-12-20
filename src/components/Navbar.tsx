@@ -65,12 +65,12 @@ export function Navbar({
         borderColor: 'var(--border)',
       }}
     >
-      <div className="mx-auto flex h-14 max-w-4xl items-center justify-between gap-3 px-5 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-5 sm:px-6">
         <Link
           to="/"
           onMouseEnter={startHold}
           onMouseLeave={cancelHold}
-          className="group flex shrink-0 items-center gap-2.5 text-sm font-semibold tracking-tight"
+          className="group flex shrink-0 items-center gap-2.5 text-[15px] font-semibold tracking-tight"
           aria-label="Parth Thakre home"
           title="Hold cursor here for 1s..."
         >
@@ -128,7 +128,7 @@ export function Navbar({
               key={item.to}
               to={item.to}
               end={item.to === '/'}
-              className="relative rounded-lg px-2.5 py-1 text-[13px] font-medium transition-colors"
+              className="relative rounded-lg px-3 py-1.5 text-sm font-medium transition-colors"
             >
               {({ isActive }) => (
                 <>
@@ -162,7 +162,7 @@ export function Navbar({
             type="button"
             onClick={onOpenGuide}
             title="Secrets & Easter Eggs Guide"
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 font-mono text-[11px] font-semibold transition-transform active:scale-[0.96] cursor-pointer"
+            className="inline-flex h-8.5 items-center gap-1.5 rounded-lg border px-2.5 font-mono text-xs font-semibold transition-transform active:scale-[0.96] cursor-pointer"
             style={{
               backgroundColor: allFound ? 'var(--amber-soft)' : 'var(--accent-soft)',
               borderColor: allFound ? 'var(--amber-border)' : 'var(--accent-border)',
@@ -237,7 +237,7 @@ export function Navbar({
             to={item.to}
             end={item.to === '/'}
             className={({ isActive }) =>
-              `shrink-0 rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
+              `shrink-0 rounded-md px-3 py-1.5 text-[13px] font-medium transition-colors ${
                 isActive ? 'font-semibold' : ''
               }`
             }

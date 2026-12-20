@@ -31,7 +31,7 @@ export function SkillsPage({
     <div className="py-10 sm:py-12">
       <div className="mb-8">
         <span
-          className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium"
+          className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-xs font-medium"
           style={{
             backgroundColor: 'var(--accent-soft)',
             borderColor: 'var(--accent-border)',
@@ -40,10 +40,10 @@ export function SkillsPage({
         >
           Technical Stack · {totalSkills} skills shown
         </span>
-        <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-[var(--ink)]">
+        <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-[var(--ink)] sm:text-4xl">
           Skills &amp; Technologies
         </h1>
-        <p className="mt-1.5 max-w-xl text-sm text-[var(--ink-secondary)]">
+        <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-[var(--ink-secondary)]">
           A cohesive map of the distributed systems, backend, AI/RAG, observability, and tooling technologies I build with.
         </p>
       </div>
@@ -70,7 +70,7 @@ export function SkillsPage({
               key={f.key}
               type="button"
               onClick={() => setFilter(f.key)}
-              className="relative rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer"
+              className="relative rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors cursor-pointer"
             >
               {active && (
                 <motion.span
@@ -111,22 +111,22 @@ export function SkillsPage({
               />
 
               <div className="mb-1 flex items-center justify-between gap-2">
-                <span className="font-mono text-[11px] font-semibold" style={{ color: 'var(--accent)' }}>
+                <span className="font-mono text-xs font-semibold" style={{ color: 'var(--accent)' }}>
                   {group.index}
                 </span>
-                <span className="font-mono text-[10px] text-[var(--ink-muted)]">
+                <span className="font-mono text-xs text-[var(--ink-muted)]">
                   {group.items.length} items
                 </span>
               </div>
 
-              <h2 className="text-sm font-bold text-[var(--ink)]">{group.category}</h2>
-              <p className="mt-0.5 text-xs text-[var(--ink-muted)]">{group.description}</p>
+              <h2 className="text-base font-bold text-[var(--ink)]">{group.category}</h2>
+              <p className="mt-1 text-sm text-[var(--ink-muted)]">{group.description}</p>
 
-              <div className="mt-3.5 flex flex-wrap gap-1.5">
+              <div className="mt-4 flex flex-wrap gap-2">
                 {group.items.map((skill) => (
                   <span
                     key={skill}
-                    className="rounded-md border px-2.5 py-1 text-xs font-medium transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--accent-border)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent-strong)]"
+                    className="rounded-md border px-2.5 py-1 text-[13px] font-medium transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--accent-border)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent-strong)]"
                     style={{
                       backgroundColor: 'var(--surface-subtle)',
                       borderColor: 'var(--border)',

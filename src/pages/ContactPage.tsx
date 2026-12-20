@@ -103,7 +103,7 @@ export function ContactPage() {
     <div className="py-10 sm:py-12">
       <div className="mb-8">
         <span
-          className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium"
+          className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-xs font-medium"
           style={{
             backgroundColor: 'var(--accent-soft)',
             borderColor: 'var(--accent-border)',
@@ -112,10 +112,10 @@ export function ContactPage() {
         >
           Inbox Open
         </span>
-        <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-[var(--ink)]">
+        <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-[var(--ink)] sm:text-4xl">
           Get in Touch
         </h1>
-        <p className="mt-1.5 max-w-xl text-sm text-[var(--ink-secondary)]">
+        <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-[var(--ink-secondary)]">
           Always happy to chat about backend roles, distributed systems, RAG builds, or interesting engineering ideas.
         </p>
       </div>
@@ -137,11 +137,11 @@ export function ContactPage() {
           }}
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold" style={{ color: 'var(--accent-strong)' }}>
-              <Activity className="h-3.5 w-3.5" />
+            <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold" style={{ color: 'var(--accent-strong)' }}>
+              <Activity className="h-4 w-4" />
               LIVE TELEMETRY · NAGPUR, IN
             </div>
-            <div className="inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 font-mono text-[11px] text-[var(--ink-secondary)]" style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}>
+            <div className="inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-xs text-[var(--ink-secondary)]" style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}>
               <Clock className="h-3 w-3" style={{ color: 'var(--accent)' }} />
               {clock} IST
             </div>
@@ -179,7 +179,7 @@ export function ContactPage() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.16 }}
-                className="font-mono text-[11px] font-medium text-[var(--ink-secondary)]"
+                className="font-mono text-xs font-medium text-[var(--ink-secondary)]"
               >
                 {lastSignal}
               </motion.p>
@@ -189,7 +189,7 @@ export function ContactPage() {
               <button
                 type="button"
                 onClick={() => triggerSignal('wave')}
-                className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 font-mono text-[11px] font-semibold transition-all hover:-translate-y-0.5 hover:border-[var(--accent)] cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono text-xs font-semibold transition-all hover:-translate-y-0.5 hover:border-[var(--accent)] cursor-pointer"
                 style={{
                   backgroundColor: 'var(--surface)',
                   borderColor: 'var(--border-strong)',
@@ -202,7 +202,7 @@ export function ContactPage() {
               <button
                 type="button"
                 onClick={() => triggerSignal('ping')}
-                className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 font-mono text-[11px] font-semibold transition-all hover:-translate-y-0.5 hover:border-[var(--accent)] cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono text-xs font-semibold transition-all hover:-translate-y-0.5 hover:border-[var(--accent)] cursor-pointer"
                 style={{
                   backgroundColor: 'var(--surface)',
                   borderColor: 'var(--border-strong)',
@@ -215,7 +215,7 @@ export function ContactPage() {
               <button
                 type="button"
                 onClick={() => triggerSignal('coffee')}
-                className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 font-mono text-[11px] font-semibold transition-all hover:-translate-y-0.5 hover:border-[var(--accent)] cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono text-xs font-semibold transition-all hover:-translate-y-0.5 hover:border-[var(--accent)] cursor-pointer"
                 style={{
                   backgroundColor: 'var(--surface)',
                   borderColor: 'var(--border-strong)',
@@ -233,8 +233,8 @@ export function ContactPage() {
         <div className="grid gap-6 md:grid-cols-5">
           <div className="space-y-4 md:col-span-2">
             <div>
-              <h2 className="text-base font-bold text-[var(--ink)]">Let’s build something reliable.</h2>
-              <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+              <h2 className="text-lg font-bold text-[var(--ink)]">Let’s build something reliable.</h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
                 Whether it’s a backend/SWE internship, an interesting distributed systems problem, or just saying hi — my inbox is open.
               </p>
             </div>
@@ -247,14 +247,14 @@ export function ContactPage() {
                   borderColor: 'var(--border)',
                 }}
               >
-                <span className="truncate font-mono text-[11.5px] text-[var(--ink)]">
+                <span className="truncate font-mono text-[13px] text-[var(--ink)]">
                   {PROFILE.email}
                 </span>
                 <button
                   type="button"
                   onClick={handleCopyEmail}
                   aria-label="Copy email address"
-                  className="inline-flex shrink-0 items-center gap-1 rounded-md border px-2 py-1 font-mono text-[10.5px] font-medium transition-colors hover:bg-[var(--surface)] cursor-pointer"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-md border px-2.5 py-1 font-mono text-xs font-medium transition-colors hover:bg-[var(--surface)] cursor-pointer"
                   style={{
                     borderColor: copied ? 'var(--accent-border)' : 'var(--border-strong)',
                     color: copied ? 'var(--accent-strong)' : 'var(--ink-secondary)',
@@ -267,7 +267,7 @@ export function ContactPage() {
 
               <a
                 href={`mailto:${PROFILE.email}`}
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-opacity hover:opacity-90"
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border px-4 py-2.5 text-sm font-semibold transition-opacity hover:opacity-90"
                 style={{
                   backgroundColor: 'var(--accent)',
                   borderColor: 'var(--accent)',
@@ -291,7 +291,7 @@ export function ContactPage() {
                   href={href}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-[11px] font-medium text-[var(--ink-secondary)] transition-colors hover:border-[var(--accent-border)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]"
+                  className="inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:border-[var(--accent-border)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]"
                   style={{ borderColor: 'var(--border)' }}
                 >
                   <Icon className="h-3 w-3" />
@@ -304,7 +304,7 @@ export function ContactPage() {
           <form onSubmit={handleSubmit} className="space-y-3 md:col-span-3">
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
-                <label htmlFor="contact-name" className="mb-1 block font-mono text-[10.5px] font-medium text-[var(--ink-muted)]">
+                <label htmlFor="contact-name" className="mb-1.5 block font-mono text-xs font-medium text-[var(--ink-muted)]">
                   Name
                 </label>
                 <input
@@ -313,7 +313,7 @@ export function ContactPage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Alex"
-                  className="w-full rounded-lg border px-3 py-2 text-xs text-[var(--ink)] placeholder:text-[var(--ink-muted)]/60 transition-colors focus:border-[var(--accent)]"
+                  className="w-full rounded-lg border px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]/60 transition-colors focus:border-[var(--accent)]"
                   style={{
                     backgroundColor: 'var(--surface-subtle)',
                     borderColor: 'var(--border)',
@@ -321,7 +321,7 @@ export function ContactPage() {
                 />
               </div>
               <div>
-                <label htmlFor="contact-email" className="mb-1 block font-mono text-[10.5px] font-medium text-[var(--ink-muted)]">
+                <label htmlFor="contact-email" className="mb-1.5 block font-mono text-xs font-medium text-[var(--ink-muted)]">
                   Your Email
                 </label>
                 <input
@@ -330,7 +330,7 @@ export function ContactPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="alex@company.com"
-                  className="w-full rounded-lg border px-3 py-2 text-xs text-[var(--ink)] placeholder:text-[var(--ink-muted)]/60 transition-colors focus:border-[var(--accent)]"
+                  className="w-full rounded-lg border px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]/60 transition-colors focus:border-[var(--accent)]"
                   style={{
                     backgroundColor: 'var(--surface-subtle)',
                     borderColor: 'var(--border)',
@@ -340,7 +340,7 @@ export function ContactPage() {
             </div>
 
             <div>
-              <label htmlFor="contact-message" className="mb-1 block font-mono text-[10.5px] font-medium text-[var(--ink-muted)]">
+              <label htmlFor="contact-message" className="mb-1.5 block font-mono text-xs font-medium text-[var(--ink-muted)]">
                 Message
               </label>
               <textarea
@@ -350,7 +350,7 @@ export function ContactPage() {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Hey Parth, loved OrderPulse! Would love to chat about..."
-                className="w-full resize-none rounded-lg border px-3 py-2 text-xs text-[var(--ink)] placeholder:text-[var(--ink-muted)]/60 transition-colors focus:border-[var(--accent)]"
+                className="w-full resize-none rounded-lg border px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]/60 transition-colors focus:border-[var(--accent)]"
                 style={{
                   backgroundColor: 'var(--surface-subtle)',
                   borderColor: 'var(--border)',
@@ -359,14 +359,14 @@ export function ContactPage() {
             </div>
 
             <div className="flex items-center justify-between gap-3">
-              <span className="text-[11px] text-[var(--ink-muted)]">
+              <span className="text-xs text-[var(--ink-muted)]">
                 {sentNotice
                   ? 'Draft opened in your email app!'
                   : 'Opens pre-filled draft to parththakre613@gmail.com'}
               </span>
               <button
                 type="submit"
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors hover:bg-[var(--accent-soft)] cursor-pointer"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-4 py-2.5 text-sm font-semibold transition-colors hover:bg-[var(--accent-soft)] cursor-pointer"
                 style={{
                   borderColor: 'var(--accent-border)',
                   color: 'var(--accent-strong)',

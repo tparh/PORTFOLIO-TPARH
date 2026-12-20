@@ -15,6 +15,3 @@ dist-ssr
 .DS_Store
 Thumbs.db
 *.log
-
-# Synced automatically from root RESUME.pdf on dev/build
-public/resume.pdf

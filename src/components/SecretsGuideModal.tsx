@@ -79,11 +79,11 @@ export function SecretsGuideModal({
               <div>
                 <div className="flex items-center gap-2">
                   <Sparkles className="h-4 w-4" style={{ color: 'var(--accent)' }} />
-                  <h3 className="text-base font-bold text-[var(--ink)]">
+                  <h3 className="text-lg font-bold text-[var(--ink)]">
                     Secrets &amp; Easter Eggs Guide
                   </h3>
                 </div>
-                <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
+                <p className="mt-1 text-sm text-[var(--ink-muted)]">
                   Can you find all {EASTER_EGGS.length} hidden interactions? Even the peeking bot drops hints when clicked!
                 </p>
               </div>
@@ -113,7 +113,7 @@ export function SecretsGuideModal({
                     }}
                   />
                 </div>
-                <span className="shrink-0 font-mono text-[11px] font-semibold text-[var(--ink)]">
+                <span className="shrink-0 font-mono text-xs font-semibold text-[var(--ink)]">
                   {foundIds.length}/{EASTER_EGGS.length}
                 </span>
               </div>
@@ -122,7 +122,7 @@ export function SecretsGuideModal({
                 <button
                   type="button"
                   onClick={handleCheatsButton}
-                  className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer"
                   style={{
                     backgroundColor: showCheats ? 'var(--amber-soft)' : 'var(--surface)',
                     borderColor: showCheats ? 'var(--amber-border)' : 'var(--border-strong)',
@@ -164,10 +164,10 @@ export function SecretsGuideModal({
                   <div className="flex items-start gap-2.5">
                     <HelpCircle className="mt-0.5 h-4 w-4 shrink-0" style={{ color: 'var(--amber)' }} />
                     <div>
-                      <p className="text-xs font-bold text-[var(--ink)]">
+                      <p className="text-sm font-bold text-[var(--ink)]">
                         Wait — are you sure you want cheats?
                       </p>
-                      <p className="text-[11px] text-[var(--ink-secondary)]">
+                      <p className="text-xs text-[var(--ink-secondary)]">
                         Don’t wanna try hunting a couple yourself first? The peeking bot gives hints too!
                       </p>
                     </div>
@@ -176,7 +176,7 @@ export function SecretsGuideModal({
                     <button
                       type="button"
                       onClick={() => setConfirmingCheats(false)}
-                      className="rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition-opacity hover:opacity-90 cursor-pointer"
+                      className="rounded-lg border px-3 py-1.5 text-xs font-semibold transition-opacity hover:opacity-90 cursor-pointer"
                       style={{
                         backgroundColor: 'var(--accent)',
                         borderColor: 'var(--accent)',
@@ -191,7 +191,7 @@ export function SecretsGuideModal({
                         setConfirmingCheats(false);
                         setShowCheats(true);
                       }}
-                      className="rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition-colors hover:bg-[var(--surface)] cursor-pointer"
+                      className="rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors hover:bg-[var(--surface)] cursor-pointer"
                       style={{
                         borderColor: 'var(--amber-border)',
                         color: 'var(--amber)',
@@ -221,7 +221,7 @@ export function SecretsGuideModal({
                   >
                     <div>
                       <div className="mb-1.5 flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-semibold">
+                        <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold">
                           {found ? (
                             <CheckCircle2 className="h-3.5 w-3.5" style={{ color: 'var(--accent)' }} />
                           ) : (
@@ -232,7 +232,7 @@ export function SecretsGuideModal({
                           </span>
                         </span>
                         <span
-                          className="rounded px-1.5 py-0.5 font-mono text-[9.5px] font-semibold uppercase"
+                          className="rounded px-2 py-0.5 font-mono text-xs font-semibold uppercase"
                           style={{
                             backgroundColor: 'var(--surface)',
                             color: 'var(--ink-muted)',
@@ -242,7 +242,7 @@ export function SecretsGuideModal({
                         </span>
                       </div>
 
-                      <p className="text-[11.5px] leading-relaxed text-[var(--ink-secondary)]">
+                      <p className="text-[13px] leading-relaxed text-[var(--ink-secondary)]">
                         {showCheats ? (
                           <>
                             <span className="font-semibold" style={{ color: 'var(--amber)' }}>
@@ -261,7 +261,7 @@ export function SecretsGuideModal({
                         <button
                           type="button"
                           onClick={() => onTriggerEgg(egg.id)}
-                          className="inline-flex items-center gap-1 rounded-md border px-2 py-1 font-mono text-[10px] font-semibold transition-colors hover:bg-[var(--surface)] cursor-pointer"
+                          className="inline-flex items-center gap-1 rounded-md border px-2.5 py-1 font-mono text-xs font-semibold transition-colors hover:bg-[var(--surface)] cursor-pointer"
                           style={{
                             borderColor: 'var(--accent-border)',
                             color: 'var(--accent-strong)',

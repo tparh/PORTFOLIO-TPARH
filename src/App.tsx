@@ -377,14 +377,14 @@ function PortfolioShell() {
         logoMorphed={logoMorphed}
       />
 
-      <main className={`relative mx-auto max-w-4xl px-5 sm:px-6 ${rolling ? 'barrel-roll-active' : ''}`}>
+      <main className={`relative mx-auto max-w-5xl px-5 sm:px-6 ${rolling ? 'barrel-roll-active' : ''}`}>
         <AnimatePresence>
           {theme === 'matrix' && (
             <motion.div
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
-              className="mt-4 flex items-center justify-between gap-3 rounded-lg border px-3.5 py-2 font-mono text-[11px]"
+              className="mt-4 flex items-center justify-between gap-3 rounded-lg border px-3.5 py-2.5 font-mono text-xs"
               style={{
                 backgroundColor: 'var(--accent-soft)',
                 borderColor: 'var(--accent-border)',
@@ -475,7 +475,7 @@ function PortfolioShell() {
             }}
           >
             <div>
-              <div className="flex items-center gap-2 text-sm font-bold text-[var(--ink)]">
+              <div className="flex items-center gap-2 text-[15px] font-bold text-[var(--ink)]">
                 {foundIds.length === EASTER_EGGS.length ? (
                   <Trophy className="h-4 w-4" style={{ color: 'var(--amber)' }} />
                 ) : (
@@ -487,14 +487,14 @@ function PortfolioShell() {
                     : `Can you find all ${EASTER_EGGS.length} secrets & easter eggs hidden here?`}
                 </span>
               </div>
-              <p className="mt-1 text-xs text-[var(--ink-muted)]">
+              <p className="mt-1 text-sm text-[var(--ink-muted)]">
                 {foundIds.length}/{EASTER_EGGS.length} discovered — every secret has a completely unique trigger!
               </p>
             </div>
             <button
               type="button"
               onClick={() => setGuideOpen(true)}
-              className="shrink-0 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors hover:border-[var(--accent)] cursor-pointer"
+              className="shrink-0 rounded-lg border px-4 py-2 text-sm font-semibold transition-colors hover:border-[var(--accent)] cursor-pointer"
               style={{
                 backgroundColor: 'var(--surface)',
                 borderColor: foundIds.length === EASTER_EGGS.length ? 'var(--amber-border)' : 'var(--accent-border)',
@@ -505,7 +505,7 @@ function PortfolioShell() {
             </button>
           </div>
 
-          <div className="flex flex-col items-center justify-between gap-2 text-xs text-[var(--ink-muted)] sm:flex-row">
+          <div className="flex flex-col items-center justify-between gap-2 text-sm text-[var(--ink-muted)] sm:flex-row">
             <p className="flex items-center gap-1.5">
               <span>© {new Date().getFullYear()} {PROFILE.name}. Built with React, TypeScript &amp; Tailwind CSS.</span>
               <button
@@ -519,7 +519,7 @@ function PortfolioShell() {
                 }}
                 aria-label="Sneaky footer glyph π"
                 title="π"
-                className="inline-flex h-5 w-5 items-center justify-center rounded border font-serif text-[14px] font-bold leading-none transition-all hover:scale-115 hover:border-[var(--amber)] cursor-pointer"
+                className="inline-flex h-6 w-6 items-center justify-center rounded border font-serif text-[15px] font-bold leading-none transition-all hover:scale-115 hover:border-[var(--amber)] cursor-pointer"
                 style={{
                   color: 'var(--amber)',
                   borderColor: 'var(--border-strong)',
@@ -529,8 +529,8 @@ function PortfolioShell() {
                 &pi;
               </button>
             </p>
-            <p className="font-mono text-[11px]">
-              Press <kbd className="rounded border px-1.5 py-0.5 text-[10px]" style={{ borderColor: 'var(--border-strong)' }}>Ctrl+K</kbd> for shell · type <span style={{ color: 'var(--accent-strong)' }}>party</span>
+            <p className="font-mono text-xs">
+              Press <kbd className="rounded border px-1.5 py-0.5 text-xs" style={{ borderColor: 'var(--border-strong)' }}>Ctrl+K</kbd> for shell · type <span style={{ color: 'var(--accent-strong)' }}>party</span>
             </p>
           </div>
         </footer>
@@ -598,8 +598,8 @@ function PortfolioShell() {
                 style={{ color: toast.finale ? 'var(--amber)' : 'var(--accent)' }}
               />
               <div className="min-w-0">
-                <p className="text-xs font-bold text-[var(--ink)]">{toast.title}</p>
-                <p className="mt-0.5 text-[11px] text-[var(--ink-muted)]">{toast.subtitle}</p>
+                <p className="text-sm font-bold text-[var(--ink)]">{toast.title}</p>
+                <p className="mt-0.5 text-xs text-[var(--ink-muted)]">{toast.subtitle}</p>
               </div>
             </div>
           </motion.div>

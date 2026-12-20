@@ -12,7 +12,7 @@ export function EducationPage({
     <div className="py-10 sm:py-12">
       <div className="mb-8">
         <span
-          className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium"
+          className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-xs font-medium"
           style={{
             backgroundColor: 'var(--accent-soft)',
             borderColor: 'var(--accent-border)',
@@ -21,10 +21,10 @@ export function EducationPage({
         >
           Academic Background
         </span>
-        <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-[var(--ink)]">
+        <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-[var(--ink)] sm:text-4xl">
           Education
         </h1>
-        <p className="mt-1.5 max-w-xl text-sm text-[var(--ink-secondary)]">
+        <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-[var(--ink-secondary)]">
           A progression from Electronics &amp; Telecommunication fundamentals into Information Technology &amp; software systems.
         </p>
       </div>
@@ -71,15 +71,15 @@ export function EducationPage({
                     <GraduationCap className="h-5 w-5" />
                   </div>
                   <div>
-                    <h2 className="text-base font-bold text-[var(--ink)]">{edu.school}</h2>
-                    <p className="text-sm font-medium text-[var(--ink-secondary)]">{edu.degree}</p>
-                    <div className="mt-1.5 flex flex-wrap items-center gap-3 text-xs text-[var(--ink-muted)]">
+                    <h2 className="text-lg font-bold text-[var(--ink)]">{edu.school}</h2>
+                    <p className="text-[15px] font-medium text-[var(--ink-secondary)]">{edu.degree}</p>
+                    <div className="mt-1.5 flex flex-wrap items-center gap-3 text-sm text-[var(--ink-muted)]">
                       <span className="inline-flex items-center gap-1">
-                        <Calendar className="h-3 w-3" />
+                        <Calendar className="h-3.5 w-3.5" />
                         {edu.period}
                       </span>
                       <span className="inline-flex items-center gap-1">
-                        <MapPin className="h-3 w-3" />
+                        <MapPin className="h-3.5 w-3.5" />
                         {edu.location}
                       </span>
                     </div>
@@ -88,7 +88,7 @@ export function EducationPage({
 
                 <div className="flex shrink-0 items-center gap-2 sm:flex-col sm:items-end sm:gap-1">
                   <span
-                    className="rounded-lg border px-3 py-1 font-mono text-xs font-bold"
+                    className="rounded-lg border px-3 py-1.5 font-mono text-[13px] font-bold"
                     style={{
                       backgroundColor: 'var(--accent-soft)',
                       borderColor: 'var(--accent-border)',
@@ -98,14 +98,14 @@ export function EducationPage({
                     {edu.scoreLabel}: {edu.scoreValue}
                   </span>
                   {edu.note && (
-                    <span className="font-mono text-[10.5px] font-medium text-[var(--ink-muted)]">
+                    <span className="font-mono text-xs font-medium text-[var(--ink-muted)]">
                       {edu.note}
                     </span>
                   )}
                 </div>
               </div>
 
-              <ul className="mt-4 space-y-2 border-t pt-4 text-[13px] text-[var(--ink-secondary)]" style={{ borderColor: 'var(--border)' }}>
+              <ul className="mt-4 space-y-2 border-t pt-4 text-[14.5px] leading-relaxed text-[var(--ink-secondary)]" style={{ borderColor: 'var(--border)' }}>
                 {edu.highlights.map((h, i) => (
                   <li key={i} className="flex items-start gap-2">
                     <CheckCircle2
